@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 18: Water level detection sensor · Elegoo UNO R3 Starter Kit — Linux Edition</title>
+<meta name="description" content="Turn water depth into an analog voltage and build a simple level alarm.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300979D'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='13' font-weight='bold' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menubtn" id="menuBtn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>Elegoo UNO R3 Starter Kit — Linux Edition</a>
+  <form class="topsearch" action="../search.html" role="search">
+    <input type="search" name="q" placeholder="Search lessons…" aria-label="Search lessons">
+  </form>
+</header>
+<div id="overlay"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Lessons">
+<ol class="navlist">
+<li><a class="home" href="../index.html">Contents &amp; what changed</a></li>
+<li class="group">Lessons</li>
+<li><a class="nav" href="../lessons/00-install-arduino-ide-on-linux.html">Lesson 0: Installing the Arduino IDE on Linux</a></li>
+<li><a class="nav" href="../lessons/01-libraries-and-serial-monitor.html">Lesson 1: Adding Libraries and the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/02-blink.html">Lesson 2: Blink — your first sketch</a></li>
+<li><a class="nav" href="../lessons/03-led-and-resistors.html">Lesson 3: LED and resistors on a breadboard</a></li>
+<li><a class="nav" href="../lessons/04-rgb-led.html">Lesson 4: RGB LED with PWM color fades</a></li>
+<li><a class="nav" href="../lessons/05-digital-inputs-push-buttons.html">Lesson 5: Digital inputs: two push buttons</a></li>
+<li><a class="nav" href="../lessons/06-active-buzzer.html">Lesson 6: Active buzzer</a></li>
+<li><a class="nav" href="../lessons/07-passive-buzzer.html">Lesson 7: Passive buzzer — play a musical scale</a></li>
+<li><a class="nav" href="../lessons/08-tilt-ball-switch.html">Lesson 8: Tilt ball switch</a></li>
+<li><a class="nav" href="../lessons/09-servo.html">Lesson 9: Servo (SG90)</a></li>
+<li><a class="nav" href="../lessons/10-ultrasonic-sensor.html">Lesson 10: Ultrasonic distance sensor (HC-SR04)</a></li>
+<li><a class="nav" href="../lessons/11-membrane-keypad.html">Lesson 11: Membrane 4×4 keypad</a></li>
+<li><a class="nav" href="../lessons/12-dht11-temperature-humidity.html">Lesson 12: DHT11 temperature &amp; humidity sensor</a></li>
+<li><a class="nav" href="../lessons/13-analog-joystick.html">Lesson 13: Analog joystick module</a></li>
+<li><a class="nav" href="../lessons/14-ir-receiver.html">Lesson 14: IR receiver module &amp; remote</a></li>
+<li><a class="nav" href="../lessons/15-max7219-dot-matrix.html">Lesson 15: MAX7219 8×8 LED dot matrix</a></li>
+<li><a class="nav" href="../lessons/16-gy521-imu.html">Lesson 16: GY-521 IMU module (MPU-6050)</a></li>
+<li><a class="nav" href="../lessons/17-pir-motion-sensor.html">Lesson 17: HC-SR501 PIR motion sensor</a></li>
+<li><a class="nav active" href="../lessons/18-water-level-sensor.html">Lesson 18: Water level detection sensor</a></li>
+<li><a class="nav" href="../lessons/19-real-time-clock.html">Lesson 19: Real time clock module (DS1307 / DS3231)</a></li>
+<li><a class="nav" href="../lessons/20-sound-sensor.html">Lesson 20: Sound sensor module</a></li>
+<li><a class="nav" href="../lessons/21-rc522-rfid.html">Lesson 21: RC522 RFID module</a></li>
+<li><a class="nav" href="../lessons/22-lcd1602-display.html">Lesson 22: LCD1602 character display</a></li>
+<li><a class="nav" href="../lessons/23-thermometer.html">Lesson 23: Thermometer: thermistor + LCD</a></li>
+<li><a class="nav" href="../lessons/24-shift-register-eight-leds.html">Lesson 24: Eight LEDs with a 74HC595 shift register</a></li>
+<li><a class="nav" href="../lessons/25-serial-monitor-led-control.html">Lesson 25: Controlling the LEDs from the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/26-photocell.html">Lesson 26: Photocell (LDR): light meter</a></li>
+<li><a class="nav" href="../lessons/27-shift-register-seven-segment.html">Lesson 27: 74HC595 and a one-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/28-four-digit-seven-segment.html">Lesson 28: Four-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/29-dc-motor-l293d.html">Lesson 29: DC motor with the L293D driver</a></li>
+<li><a class="nav" href="../lessons/30-relay.html">Lesson 30: Relay: switching with an electrically-operated switch</a></li>
+<li><a class="nav" href="../lessons/31-stepper-motor.html">Lesson 31: Stepper motor (28BYJ-48 + ULN2003)</a></li>
+<li><a class="nav" href="../lessons/32-stepper-with-ir-remote.html">Lesson 32: Stepper motor controlled by the IR remote</a></li>
+<li><a class="nav" href="../lessons/33-stepper-with-rotary-encoder.html">Lesson 33: Stepper motor controlled by a rotary encoder</a></li>
+</ol>
+<p class="sidefoot">Rewritten for Linux · Arduino IDE 2.x</p>
+</nav>
+<main class="content">
+<article>
+<h1 id="lesson-18-water-level-detection-sensor">Lesson 18: Water level detection sensor</h1>
+<p class="crumbs"><a href="17-pir-motion-sensor.html">← Lesson 17: HC-SR501 PIR motion sensor</a> · <a href="19-real-time-clock.html">Lesson 19: Real time clock module (DS1307 / DS3231) →</a> · <a href="../index.html">All lessons</a></p>
+<blockquote>
+<p>Turn water depth into an analog voltage and build a simple level alarm.</p>
+</blockquote>
+<p><strong>References &amp; links:</strong> <a href="https://docs.arduino.cc/learn/starting-guide/analog-input/">Analog input basics</a> · <a href="https://docs.arduino.cc/language-reference/en/functions/math/map/">map() reference</a></p>
+<h2 id="overview">Overview</h2>
+<p>The water-level sensor is a bare PCB with interleaved conductive traces. Water between the traces conducts, lowering the resistance; the module's transistor amplifier turns that into a clean analog voltage your UNO reads with the ADC.</p>
+<h2 id="components">Components</h2>
+<ul>
+<li>(1) × Elegoo UNO R3</li>
+<li>(1) × water level detection sensor module</li>
+<li>(3) × female-male jumper wires</li>
+</ul>
+<p><img alt="The sensor: interlaced sense and ground traces." src="../images/lesson-18/water.jpg" />
+<em>The sensor: interlaced sense and ground traces.</em></p>
+<h2 id="how-it-works">How it works</h2>
+<p>Exposed parallel traces alternate between grounded and sense lines. A 1 MΩ pull-up holds the sense line high; water shorting portions of it to the grounded traces lowers the voltage the ADC sees. More water = more contact = lower resistance = higher reading. It is not a precision instrument — treat it as a wet/dry indicator with a coarse depth trend — but it is perfect for alarms.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Spec</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Working voltage</td>
+<td>5 V (module supports 1.8–5 V)</td>
+</tr>
+<tr>
+<td>Working current</td>
+<td>&lt; 20 mA</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>analog (S pin)</td>
+</tr>
+<tr>
+<td>Detection area</td>
+<td>40 × 16 mm</td>
+</tr>
+<tr>
+<td>Output voltage</td>
+<td>0–4.2 V depending on level</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="circuit">Circuit</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sensor pin</th>
+<th>Connect to</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+ (VCC)</td>
+<td>5V</td>
+<td>power</td>
+</tr>
+<tr>
+<td>S (signal)</td>
+<td>A0</td>
+<td>analog out</td>
+</tr>
+<tr>
+<td>- (GND)</td>
+<td>GND</td>
+<td>ground</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Schematic — S to A0." src="../images/lesson-18/schematic.jpg" />
+<em>Schematic — S to A0.</em></p>
+<p><img alt="Breadboard wiring." src="../images/lesson-18/wiring-diagram.jpg" />
+<em>Breadboard wiring.</em></p>
+<h2 id="sketch">Sketch</h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// Elegoo Lesson 18 - Water level detection</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">SENSOR_PIN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A0</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">WET_THRESHOLD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span><span class="w">   </span><span class="c1">// tune after watching your readings</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">9600</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">SENSOR_PIN</span><span class="p">);</span><span class="w">     </span><span class="c1">// 0 (dry) - 1023 (fully submerged)</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">&quot;Level: &quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">value</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">value</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">WET_THRESHOLD</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;  -&gt; WET (alarm!)&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Open the Serial Monitor (9600), dip the traces gradually into a glass of water and note the values at each depth; adjust <code>WET_THRESHOLD</code> to suit. Tip the sensor in fully and the reading climbs toward the maximum.</p>
+<blockquote>
+<p><strong>Longevity tip:</strong> these traces corrode over time, especially with DC constantly applied. Power the sensor from a digital pin and switch it HIGH only during a measurement, or run the sketch at a slow sample rate, to greatly extend its life.</p>
+</blockquote>
+<h2 id="what-was-corrected-vs-the-original-pdf">What was corrected vs the original PDF</h2>
+<ul>
+<li>The original printed no sketch; this one keeps the kit's A0 wiring and adds a wet/dry threshold demo (the kit's delta-change printout hid how the values map to depth).</li>
+<li>Added the corrosion-mitigation tip and corrected the spec table's garbled '&lt;20ma' line.</li>
+<li>Clarified the sensing physics (1 MΩ pull-up, more water = higher reading).</li>
+</ul>
+</article>
+<nav class="pager"><a class="pg prev" href="17-pir-motion-sensor.html"><span class="pg-a">←</span><span>Lesson 17: HC-SR501 PIR motion sensor</span></a><a class="pg next" href="19-real-time-clock.html"><span class="pg-a">→</span><span>Lesson 19: Real time clock module (DS1307 / DS3231)</span></a></nav>
+<footer class="foot">
+<p>Rebuilt from the Elegoo UNO R3 tutorial for Linux · Not affiliated with Elegoo or Arduino.</p>
+</footer>
+</main>
+</div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

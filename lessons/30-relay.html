@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 30: Relay: switching with an electrically-operated switch · Elegoo UNO R3 Starter Kit — Linux Edition</title>
+<meta name="description" content="Drive the kit&#x27;s 5 V relay through the L293D and hear it click as it powers the motor.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300979D'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='13' font-weight='bold' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menubtn" id="menuBtn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>Elegoo UNO R3 Starter Kit — Linux Edition</a>
+  <form class="topsearch" action="../search.html" role="search">
+    <input type="search" name="q" placeholder="Search lessons…" aria-label="Search lessons">
+  </form>
+</header>
+<div id="overlay"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Lessons">
+<ol class="navlist">
+<li><a class="home" href="../index.html">Contents &amp; what changed</a></li>
+<li class="group">Lessons</li>
+<li><a class="nav" href="../lessons/00-install-arduino-ide-on-linux.html">Lesson 0: Installing the Arduino IDE on Linux</a></li>
+<li><a class="nav" href="../lessons/01-libraries-and-serial-monitor.html">Lesson 1: Adding Libraries and the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/02-blink.html">Lesson 2: Blink — your first sketch</a></li>
+<li><a class="nav" href="../lessons/03-led-and-resistors.html">Lesson 3: LED and resistors on a breadboard</a></li>
+<li><a class="nav" href="../lessons/04-rgb-led.html">Lesson 4: RGB LED with PWM color fades</a></li>
+<li><a class="nav" href="../lessons/05-digital-inputs-push-buttons.html">Lesson 5: Digital inputs: two push buttons</a></li>
+<li><a class="nav" href="../lessons/06-active-buzzer.html">Lesson 6: Active buzzer</a></li>
+<li><a class="nav" href="../lessons/07-passive-buzzer.html">Lesson 7: Passive buzzer — play a musical scale</a></li>
+<li><a class="nav" href="../lessons/08-tilt-ball-switch.html">Lesson 8: Tilt ball switch</a></li>
+<li><a class="nav" href="../lessons/09-servo.html">Lesson 9: Servo (SG90)</a></li>
+<li><a class="nav" href="../lessons/10-ultrasonic-sensor.html">Lesson 10: Ultrasonic distance sensor (HC-SR04)</a></li>
+<li><a class="nav" href="../lessons/11-membrane-keypad.html">Lesson 11: Membrane 4×4 keypad</a></li>
+<li><a class="nav" href="../lessons/12-dht11-temperature-humidity.html">Lesson 12: DHT11 temperature &amp; humidity sensor</a></li>
+<li><a class="nav" href="../lessons/13-analog-joystick.html">Lesson 13: Analog joystick module</a></li>
+<li><a class="nav" href="../lessons/14-ir-receiver.html">Lesson 14: IR receiver module &amp; remote</a></li>
+<li><a class="nav" href="../lessons/15-max7219-dot-matrix.html">Lesson 15: MAX7219 8×8 LED dot matrix</a></li>
+<li><a class="nav" href="../lessons/16-gy521-imu.html">Lesson 16: GY-521 IMU module (MPU-6050)</a></li>
+<li><a class="nav" href="../lessons/17-pir-motion-sensor.html">Lesson 17: HC-SR501 PIR motion sensor</a></li>
+<li><a class="nav" href="../lessons/18-water-level-sensor.html">Lesson 18: Water level detection sensor</a></li>
+<li><a class="nav" href="../lessons/19-real-time-clock.html">Lesson 19: Real time clock module (DS1307 / DS3231)</a></li>
+<li><a class="nav" href="../lessons/20-sound-sensor.html">Lesson 20: Sound sensor module</a></li>
+<li><a class="nav" href="../lessons/21-rc522-rfid.html">Lesson 21: RC522 RFID module</a></li>
+<li><a class="nav" href="../lessons/22-lcd1602-display.html">Lesson 22: LCD1602 character display</a></li>
+<li><a class="nav" href="../lessons/23-thermometer.html">Lesson 23: Thermometer: thermistor + LCD</a></li>
+<li><a class="nav" href="../lessons/24-shift-register-eight-leds.html">Lesson 24: Eight LEDs with a 74HC595 shift register</a></li>
+<li><a class="nav" href="../lessons/25-serial-monitor-led-control.html">Lesson 25: Controlling the LEDs from the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/26-photocell.html">Lesson 26: Photocell (LDR): light meter</a></li>
+<li><a class="nav" href="../lessons/27-shift-register-seven-segment.html">Lesson 27: 74HC595 and a one-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/28-four-digit-seven-segment.html">Lesson 28: Four-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/29-dc-motor-l293d.html">Lesson 29: DC motor with the L293D driver</a></li>
+<li><a class="nav active" href="../lessons/30-relay.html">Lesson 30: Relay: switching with an electrically-operated switch</a></li>
+<li><a class="nav" href="../lessons/31-stepper-motor.html">Lesson 31: Stepper motor (28BYJ-48 + ULN2003)</a></li>
+<li><a class="nav" href="../lessons/32-stepper-with-ir-remote.html">Lesson 32: Stepper motor controlled by the IR remote</a></li>
+<li><a class="nav" href="../lessons/33-stepper-with-rotary-encoder.html">Lesson 33: Stepper motor controlled by a rotary encoder</a></li>
+</ol>
+<p class="sidefoot">Rewritten for Linux · Arduino IDE 2.x</p>
+</nav>
+<main class="content">
+<article>
+<h1 id="lesson-30-relay-switching-with-an-electrically-operated-switch">Lesson 30: Relay: switching with an electrically-operated switch</h1>
+<p class="crumbs"><a href="29-dc-motor-l293d.html">← Lesson 29: DC motor with the L293D driver</a> · <a href="31-stepper-motor.html">Lesson 31: Stepper motor (28BYJ-48 + ULN2003) →</a> · <a href="../index.html">All lessons</a></p>
+<blockquote>
+<p>Drive the kit's 5 V relay through the L293D and hear it click as it powers the motor.</p>
+</blockquote>
+<p><strong>References &amp; links:</strong> <a href="https://learn.sparkfun.com/tutorials/integrated-circuits">Relay basics (SparkFun)</a> · <a href="https://www.ti.com/lit/ds/symlink/l293d.pdf">L293D datasheet</a></p>
+<h2 id="overview">Overview</h2>
+<p>A relay is an electrically operated switch: a coil electromagnet pulls a metal contact to open or close another circuit. That gives complete electrical isolation between the control side and the switched side — you can switch mains or motor loads with a tiny control signal. Historically relays repeated telegraph signals and implemented early computer logic; today they still switch high-power loads safely.</p>
+<h2 id="components">Components</h2>
+<ul>
+<li>(1) × Elegoo UNO R3</li>
+<li>(1) × 830 tie-point breadboard</li>
+<li>(1) × 5 V relay</li>
+<li>(1) × L293D IC</li>
+<li>(1) × fan blade + 3–6 V DC motor</li>
+<li>(1) × breadboard power supply module</li>
+<li>(1) × 9 V 1 A adapter</li>
+<li>(8) × male-male jumper wires</li>
+</ul>
+<p><img alt="The 5 V relay: coil pins and the switched contact set." src="../images/lesson-30/relay.jpg" />
+<em>The 5 V relay: coil pins and the switched contact set.</em></p>
+<h2 id="circuit">Circuit</h2>
+<p>The kit's bare relay (not a module) draws more coil current than an UNO pin can source, so the L293D from Lesson 29 drives it — the relay's coil takes the place of the motor between OUT1 and OUT2, and the relay's switched contact powers the real motor:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Connection</th>
+<th>From</th>
+<th>To</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EN1,2 (L293D pin 1)</td>
+<td>UNO D5</td>
+<td>gate</td>
+<td></td>
+</tr>
+<tr>
+<td>IN1 (pin 2)</td>
+<td>UNO D3</td>
+<td>coil drive A</td>
+<td></td>
+</tr>
+<tr>
+<td>IN2 (pin 7)</td>
+<td>UNO D4</td>
+<td>coil drive B</td>
+<td></td>
+</tr>
+<tr>
+<td>VCC1 (pin 16)</td>
+<td>UNO 5V</td>
+<td>logic power</td>
+<td></td>
+</tr>
+<tr>
+<td>VCC2 (pin 8)</td>
+<td>power-module 5 V</td>
+<td>coil/motor power</td>
+<td></td>
+</tr>
+<tr>
+<td>OUT1/OUT2 (pins 3, 6)</td>
+<td>relay coil</td>
+<td>energizes/de-energizes the relay</td>
+<td></td>
+</tr>
+<tr>
+<td>Relay switched contact</td>
+<td>in series with the motor's supply</td>
+<td>motor runs only when the relay picks up</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Schematic — relay coil driven by the L293D; contacts switch the motor." src="../images/lesson-30/schematic.jpg" />
+<em>Schematic — relay coil driven by the L293D; contacts switch the motor.</em></p>
+<p><img alt="Breadboard wiring — bend one relay pin slightly to seat it in the breadboard." src="../images/lesson-30/wiring-diagram.jpg" />
+<em>Breadboard wiring — bend one relay pin slightly to seat it in the breadboard.</em></p>
+<h2 id="sketch">Sketch</h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// Elegoo Lesson 30 - Relay (coil driven via L293D)</span>
+<span class="cp">#define ENABLE 5</span>
+<span class="cp">#define DIRA   3</span>
+<span class="cp">#define DIRB   4</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">ENABLE</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">DIRA</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">DIRB</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">9600</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">relayPickup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">ENABLE</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">DIRA</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span><span class="w">   </span><span class="c1">// coil energized</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">DIRB</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">relayRelease</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">ENABLE</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span><span class="w">  </span><span class="c1">// coil de-energized</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Relay ON - motor runs&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="n">relayPickup</span><span class="p">();</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">3000</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Relay OFF - motor stops&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="n">relayRelease</span><span class="p">();</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">3000</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Upload, turn on the power switches, and listen: the relay clicks as it picks up and the motor spins; three seconds later it releases and the motor stops. The coil current flows through the L293D, so the UNO stays isolated from the motor circuit.</p>
+<blockquote>
+<p><strong>If you have a relay module instead</strong> (a PCB with an optocoupler and IN pin): skip the L293D entirely. Wire VCC→5 V, GND→GND, IN→any digital pin — and note that most modules are <strong>active LOW</strong> (<code>digitalWrite(pin, LOW)</code> switches it on).</p>
+</blockquote>
+<h2 id="what-was-corrected-vs-the-original-pdf">What was corrected vs the original PDF</h2>
+<ul>
+<li>The PDF printed no sketch or pins; both now come from the kit's actual code (ENABLE=5, DIRA=3, DIRB=4 — identical driver pins to Lesson 29).</li>
+<li>Explained why the bare relay needs the L293D (coil current) — the original jumped straight to the wiring photo.</li>
+<li>Added the relay-module variant note with the active-LOW warning.</li>
+</ul>
+</article>
+<nav class="pager"><a class="pg prev" href="29-dc-motor-l293d.html"><span class="pg-a">←</span><span>Lesson 29: DC motor with the L293D driver</span></a><a class="pg next" href="31-stepper-motor.html"><span class="pg-a">→</span><span>Lesson 31: Stepper motor (28BYJ-48 + ULN2003)</span></a></nav>
+<footer class="foot">
+<p>Rebuilt from the Elegoo UNO R3 tutorial for Linux · Not affiliated with Elegoo or Arduino.</p>
+</footer>
+</main>
+</div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

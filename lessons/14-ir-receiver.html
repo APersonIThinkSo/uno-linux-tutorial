@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 14: IR receiver module &amp; remote · Elegoo UNO R3 Starter Kit — Linux Edition</title>
+<meta name="description" content="Decode the kit&#x27;s infrared remote with the modern IRremote 4.x API.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300979D'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='13' font-weight='bold' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menubtn" id="menuBtn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>Elegoo UNO R3 Starter Kit — Linux Edition</a>
+  <form class="topsearch" action="../search.html" role="search">
+    <input type="search" name="q" placeholder="Search lessons…" aria-label="Search lessons">
+  </form>
+</header>
+<div id="overlay"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Lessons">
+<ol class="navlist">
+<li><a class="home" href="../index.html">Contents &amp; what changed</a></li>
+<li class="group">Lessons</li>
+<li><a class="nav" href="../lessons/00-install-arduino-ide-on-linux.html">Lesson 0: Installing the Arduino IDE on Linux</a></li>
+<li><a class="nav" href="../lessons/01-libraries-and-serial-monitor.html">Lesson 1: Adding Libraries and the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/02-blink.html">Lesson 2: Blink — your first sketch</a></li>
+<li><a class="nav" href="../lessons/03-led-and-resistors.html">Lesson 3: LED and resistors on a breadboard</a></li>
+<li><a class="nav" href="../lessons/04-rgb-led.html">Lesson 4: RGB LED with PWM color fades</a></li>
+<li><a class="nav" href="../lessons/05-digital-inputs-push-buttons.html">Lesson 5: Digital inputs: two push buttons</a></li>
+<li><a class="nav" href="../lessons/06-active-buzzer.html">Lesson 6: Active buzzer</a></li>
+<li><a class="nav" href="../lessons/07-passive-buzzer.html">Lesson 7: Passive buzzer — play a musical scale</a></li>
+<li><a class="nav" href="../lessons/08-tilt-ball-switch.html">Lesson 8: Tilt ball switch</a></li>
+<li><a class="nav" href="../lessons/09-servo.html">Lesson 9: Servo (SG90)</a></li>
+<li><a class="nav" href="../lessons/10-ultrasonic-sensor.html">Lesson 10: Ultrasonic distance sensor (HC-SR04)</a></li>
+<li><a class="nav" href="../lessons/11-membrane-keypad.html">Lesson 11: Membrane 4×4 keypad</a></li>
+<li><a class="nav" href="../lessons/12-dht11-temperature-humidity.html">Lesson 12: DHT11 temperature &amp; humidity sensor</a></li>
+<li><a class="nav" href="../lessons/13-analog-joystick.html">Lesson 13: Analog joystick module</a></li>
+<li><a class="nav active" href="../lessons/14-ir-receiver.html">Lesson 14: IR receiver module &amp; remote</a></li>
+<li><a class="nav" href="../lessons/15-max7219-dot-matrix.html">Lesson 15: MAX7219 8×8 LED dot matrix</a></li>
+<li><a class="nav" href="../lessons/16-gy521-imu.html">Lesson 16: GY-521 IMU module (MPU-6050)</a></li>
+<li><a class="nav" href="../lessons/17-pir-motion-sensor.html">Lesson 17: HC-SR501 PIR motion sensor</a></li>
+<li><a class="nav" href="../lessons/18-water-level-sensor.html">Lesson 18: Water level detection sensor</a></li>
+<li><a class="nav" href="../lessons/19-real-time-clock.html">Lesson 19: Real time clock module (DS1307 / DS3231)</a></li>
+<li><a class="nav" href="../lessons/20-sound-sensor.html">Lesson 20: Sound sensor module</a></li>
+<li><a class="nav" href="../lessons/21-rc522-rfid.html">Lesson 21: RC522 RFID module</a></li>
+<li><a class="nav" href="../lessons/22-lcd1602-display.html">Lesson 22: LCD1602 character display</a></li>
+<li><a class="nav" href="../lessons/23-thermometer.html">Lesson 23: Thermometer: thermistor + LCD</a></li>
+<li><a class="nav" href="../lessons/24-shift-register-eight-leds.html">Lesson 24: Eight LEDs with a 74HC595 shift register</a></li>
+<li><a class="nav" href="../lessons/25-serial-monitor-led-control.html">Lesson 25: Controlling the LEDs from the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/26-photocell.html">Lesson 26: Photocell (LDR): light meter</a></li>
+<li><a class="nav" href="../lessons/27-shift-register-seven-segment.html">Lesson 27: 74HC595 and a one-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/28-four-digit-seven-segment.html">Lesson 28: Four-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/29-dc-motor-l293d.html">Lesson 29: DC motor with the L293D driver</a></li>
+<li><a class="nav" href="../lessons/30-relay.html">Lesson 30: Relay: switching with an electrically-operated switch</a></li>
+<li><a class="nav" href="../lessons/31-stepper-motor.html">Lesson 31: Stepper motor (28BYJ-48 + ULN2003)</a></li>
+<li><a class="nav" href="../lessons/32-stepper-with-ir-remote.html">Lesson 32: Stepper motor controlled by the IR remote</a></li>
+<li><a class="nav" href="../lessons/33-stepper-with-rotary-encoder.html">Lesson 33: Stepper motor controlled by a rotary encoder</a></li>
+</ol>
+<p class="sidefoot">Rewritten for Linux · Arduino IDE 2.x</p>
+</nav>
+<main class="content">
+<article>
+<h1 id="lesson-14-ir-receiver-module-remote">Lesson 14: IR receiver module &amp; remote</h1>
+<p class="crumbs"><a href="13-analog-joystick.html">← Lesson 13: Analog joystick module</a> · <a href="15-max7219-dot-matrix.html">Lesson 15: MAX7219 8×8 LED dot matrix →</a> · <a href="../index.html">All lessons</a></p>
+<blockquote>
+<p>Decode the kit's infrared remote with the modern IRremote 4.x API.</p>
+</blockquote>
+<p><strong>References &amp; links:</strong> <a href="https://github.com/Arduino-IRremote/Arduino-IRremote">IRremote library (GitHub)</a> · <a href="https://github.com/Arduino-IRremote/Arduino-IRremote/blob/master/README.md">IRremote 4.x API migration guide</a> · <a href="https://learn.adafruit.com/ir-sensor">How IR remotes work (Adafruit)</a></p>
+<h2 id="overview">Overview</h2>
+<p>An IR remote is a great way to add wireless control. Inside the remote is an IR LED that pulses invisible infrared light in coded bursts; the receiver module demodulates those bursts and hands the code to your sketch. This lesson prints every button you press; Lesson 32 uses the same receiver to drive a stepper motor.</p>
+<h2 id="components">Components</h2>
+<ul>
+<li>(1) × Elegoo UNO R3</li>
+<li>(1) × IR receiver module</li>
+<li>(1) × IR remote</li>
+<li>(3) × female-male jumper wires</li>
+</ul>
+<h2 id="how-the-receiver-works">How the receiver works</h2>
+<p>IR receivers are tuned microchips with a photocell that only listens for IR light modulated at <strong>38 kHz</strong> — that carrier rejects ordinary room light and lamp flicker. They output LOW while detecting a 38 kHz burst and HIGH otherwise. Peak sensitivity is around 940 nm; remotes work best with 930–950 nm LEDs. Photocells (Lesson 26), by contrast, respond to broad visible light and cannot demodulate anything.</p>
+<p><img alt="Receiver sensitivity: peak at 38 kHz carrier, ~940 nm wavelength." src="../images/lesson-14/datasheet.jpg" />
+<em>Receiver sensitivity: peak at 38 kHz carrier, ~940 nm wavelength.</em></p>
+<p><img alt="The kit's remote — buttons map to NEC codes decoded by the sketch." src="../images/lesson-14/remote.jpg" />
+<em>The kit's remote — buttons map to NEC codes decoded by the sketch.</em></p>
+<h2 id="circuit">Circuit</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Receiver pin (labeled)</th>
+<th>Connect to</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S (signal)</td>
+<td>D11</td>
+<td>decoded data out</td>
+</tr>
+<tr>
+<td>middle pin</td>
+<td>5V</td>
+<td>VCC</td>
+</tr>
+<tr>
+<td>- (outer pin)</td>
+<td>GND</td>
+<td>ground</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Schematic — signal to D11." src="../images/lesson-14/schematic.jpg" />
+<em>Schematic — signal to D11.</em></p>
+<p><img alt="Breadboard wiring." src="../images/lesson-14/wiring-diagram.jpg" />
+<em>Breadboard wiring.</em></p>
+<h2 id="sketch">Sketch</h2>
+<p>Install the <strong>IRremote</strong> library (version 4.x) from the Library Manager. <strong>Note:</strong> the old <code>IRrecv</code>/<code>decode_results</code> API used by Elegoo's original sketch no longer exists in IRremote 4 — this edition uses the new API:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Elegoo Lesson 14 - IR Receiver (IRremote 4.x API)</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;IRremote.hpp&gt;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">RECEIVER_PIN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span><span class="p">;</span><span class="w">   </span><span class="c1">// IR receiver output</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">9600</span><span class="p">);</span>
+<span class="w">  </span><span class="c1">// start the receiver; LED feedback blinks the on-board LED on traffic</span>
+<span class="w">  </span><span class="n">IrReceiver</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="n">RECEIVER_PIN</span><span class="p">,</span><span class="w"> </span><span class="n">ENABLE_LED_FEEDBACK</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Point the remote and press a button...&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">IrReceiver</span><span class="p">.</span><span class="n">decode</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// IrReceiver.decodedIRData holds everything the library worked out</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">&quot;Protocol : &quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">IrReceiver</span><span class="p">.</span><span class="n">getProtocolString</span><span class="p">());</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">&quot;Command  : 0x&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">IrReceiver</span><span class="p">.</span><span class="n">decodedIRData</span><span class="p">.</span><span class="n">command</span><span class="p">,</span><span class="w"> </span><span class="n">HEX</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">&quot;Raw data : 0x&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">IrReceiver</span><span class="p">.</span><span class="n">decodedIRData</span><span class="p">.</span><span class="n">rawDataPtr</span><span class="o">-&gt;</span><span class="n">decodedRawData</span><span class="p">,</span><span class="w"> </span><span class="n">HEX</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;----------------&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">IrReceiver</span><span class="p">.</span><span class="n">resume</span><span class="p">();</span><span class="w">   </span><span class="c1">// be ready for the next signal</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Open the Serial Monitor and press remote buttons. Each press prints the protocol (NEC), the 8-bit command and the full raw frame. For the kit's remote you should see roughly this mapping (verify with the printed commands — remotes vary):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CH-</td>
+<td>0x45</td>
+</tr>
+<tr>
+<td>CH</td>
+<td>0x46</td>
+</tr>
+<tr>
+<td>CH+</td>
+<td>0x47</td>
+</tr>
+<tr>
+<td>PREV</td>
+<td>0x44</td>
+</tr>
+<tr>
+<td>NEXT</td>
+<td>0x40</td>
+</tr>
+<tr>
+<td>PLAY/PAUSE</td>
+<td>0x43</td>
+</tr>
+<tr>
+<td>VOL-</td>
+<td>0x07</td>
+</tr>
+<tr>
+<td>VOL+</td>
+<td>0x15</td>
+</tr>
+<tr>
+<td>EQ</td>
+<td>0x09</td>
+</tr>
+<tr>
+<td>0–9</td>
+<td>0x16, 0x19, 0x0C, 0x18, 0x5E, 0x08, 0x1C, 0x5A, 0x42, 0x4A</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Good to know:</strong> holding a button repeats the frame (or sends a special repeat code, protocol <code>NEC</code> with <code>decodedIRData.flags &amp; IRDATA_FLAGS_IS_REPEAT</code> set). Also, the original tutorial told you to remove the bundled <code>RobotIRremote</code> library to avoid conflicts — IDE 2.x does not ship that library, so nothing to do.</p>
+</blockquote>
+<h2 id="what-was-corrected-vs-the-original-pdf">What was corrected vs the original PDF</h2>
+<ul>
+<li>Rewrote the sketch for IRremote 4.x (<code>IrReceiver.begin()</code>, <code>decodedIRData.command</code>, <code>resume()</code>). Elegoo's original uses the pre-4.0 API and fails to compile with the current library.</li>
+<li>Removed the RobotIRremote removal step (not bundled in IDE 2.x).</li>
+<li>Explained the 38 kHz demodulation and 940 nm peak instead of pasting datasheet graphs without context.</li>
+<li>The original's button→hex table used the old library's byte-reversed values (e.g. 0xFF629D) which are meaningless with IRremote 4.x.</li>
+</ul>
+</article>
+<nav class="pager"><a class="pg prev" href="13-analog-joystick.html"><span class="pg-a">←</span><span>Lesson 13: Analog joystick module</span></a><a class="pg next" href="15-max7219-dot-matrix.html"><span class="pg-a">→</span><span>Lesson 15: MAX7219 8×8 LED dot matrix</span></a></nav>
+<footer class="foot">
+<p>Rebuilt from the Elegoo UNO R3 tutorial for Linux · Not affiliated with Elegoo or Arduino.</p>
+</footer>
+</main>
+</div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

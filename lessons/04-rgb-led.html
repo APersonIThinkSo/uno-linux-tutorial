@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4: RGB LED with PWM color fades · Elegoo UNO R3 Starter Kit — Linux Edition</title>
+<meta name="description" content="Mix any color with one RGB LED driven by three PWM pins, cycling red → green → blue → red.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300979D'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='13' font-weight='bold' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menubtn" id="menuBtn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>Elegoo UNO R3 Starter Kit — Linux Edition</a>
+  <form class="topsearch" action="../search.html" role="search">
+    <input type="search" name="q" placeholder="Search lessons…" aria-label="Search lessons">
+  </form>
+</header>
+<div id="overlay"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Lessons">
+<ol class="navlist">
+<li><a class="home" href="../index.html">Contents &amp; what changed</a></li>
+<li class="group">Lessons</li>
+<li><a class="nav" href="../lessons/00-install-arduino-ide-on-linux.html">Lesson 0: Installing the Arduino IDE on Linux</a></li>
+<li><a class="nav" href="../lessons/01-libraries-and-serial-monitor.html">Lesson 1: Adding Libraries and the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/02-blink.html">Lesson 2: Blink — your first sketch</a></li>
+<li><a class="nav" href="../lessons/03-led-and-resistors.html">Lesson 3: LED and resistors on a breadboard</a></li>
+<li><a class="nav active" href="../lessons/04-rgb-led.html">Lesson 4: RGB LED with PWM color fades</a></li>
+<li><a class="nav" href="../lessons/05-digital-inputs-push-buttons.html">Lesson 5: Digital inputs: two push buttons</a></li>
+<li><a class="nav" href="../lessons/06-active-buzzer.html">Lesson 6: Active buzzer</a></li>
+<li><a class="nav" href="../lessons/07-passive-buzzer.html">Lesson 7: Passive buzzer — play a musical scale</a></li>
+<li><a class="nav" href="../lessons/08-tilt-ball-switch.html">Lesson 8: Tilt ball switch</a></li>
+<li><a class="nav" href="../lessons/09-servo.html">Lesson 9: Servo (SG90)</a></li>
+<li><a class="nav" href="../lessons/10-ultrasonic-sensor.html">Lesson 10: Ultrasonic distance sensor (HC-SR04)</a></li>
+<li><a class="nav" href="../lessons/11-membrane-keypad.html">Lesson 11: Membrane 4×4 keypad</a></li>
+<li><a class="nav" href="../lessons/12-dht11-temperature-humidity.html">Lesson 12: DHT11 temperature &amp; humidity sensor</a></li>
+<li><a class="nav" href="../lessons/13-analog-joystick.html">Lesson 13: Analog joystick module</a></li>
+<li><a class="nav" href="../lessons/14-ir-receiver.html">Lesson 14: IR receiver module &amp; remote</a></li>
+<li><a class="nav" href="../lessons/15-max7219-dot-matrix.html">Lesson 15: MAX7219 8×8 LED dot matrix</a></li>
+<li><a class="nav" href="../lessons/16-gy521-imu.html">Lesson 16: GY-521 IMU module (MPU-6050)</a></li>
+<li><a class="nav" href="../lessons/17-pir-motion-sensor.html">Lesson 17: HC-SR501 PIR motion sensor</a></li>
+<li><a class="nav" href="../lessons/18-water-level-sensor.html">Lesson 18: Water level detection sensor</a></li>
+<li><a class="nav" href="../lessons/19-real-time-clock.html">Lesson 19: Real time clock module (DS1307 / DS3231)</a></li>
+<li><a class="nav" href="../lessons/20-sound-sensor.html">Lesson 20: Sound sensor module</a></li>
+<li><a class="nav" href="../lessons/21-rc522-rfid.html">Lesson 21: RC522 RFID module</a></li>
+<li><a class="nav" href="../lessons/22-lcd1602-display.html">Lesson 22: LCD1602 character display</a></li>
+<li><a class="nav" href="../lessons/23-thermometer.html">Lesson 23: Thermometer: thermistor + LCD</a></li>
+<li><a class="nav" href="../lessons/24-shift-register-eight-leds.html">Lesson 24: Eight LEDs with a 74HC595 shift register</a></li>
+<li><a class="nav" href="../lessons/25-serial-monitor-led-control.html">Lesson 25: Controlling the LEDs from the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/26-photocell.html">Lesson 26: Photocell (LDR): light meter</a></li>
+<li><a class="nav" href="../lessons/27-shift-register-seven-segment.html">Lesson 27: 74HC595 and a one-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/28-four-digit-seven-segment.html">Lesson 28: Four-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/29-dc-motor-l293d.html">Lesson 29: DC motor with the L293D driver</a></li>
+<li><a class="nav" href="../lessons/30-relay.html">Lesson 30: Relay: switching with an electrically-operated switch</a></li>
+<li><a class="nav" href="../lessons/31-stepper-motor.html">Lesson 31: Stepper motor (28BYJ-48 + ULN2003)</a></li>
+<li><a class="nav" href="../lessons/32-stepper-with-ir-remote.html">Lesson 32: Stepper motor controlled by the IR remote</a></li>
+<li><a class="nav" href="../lessons/33-stepper-with-rotary-encoder.html">Lesson 33: Stepper motor controlled by a rotary encoder</a></li>
+</ol>
+<p class="sidefoot">Rewritten for Linux · Arduino IDE 2.x</p>
+</nav>
+<main class="content">
+<article>
+<h1 id="lesson-4-rgb-led-with-pwm-color-fades">Lesson 4: RGB LED with PWM color fades</h1>
+<p class="crumbs"><a href="03-led-and-resistors.html">← Lesson 3: LED and resistors on a breadboard</a> · <a href="05-digital-inputs-push-buttons.html">Lesson 5: Digital inputs: two push buttons →</a> · <a href="../index.html">All lessons</a></p>
+<blockquote>
+<p>Mix any color with one RGB LED driven by three PWM pins, cycling red → green → blue → red.</p>
+</blockquote>
+<p><strong>References &amp; links:</strong> <a href="https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/">analogWrite() / PWM reference</a> · <a href="https://docs.arduino.cc/learn/microcontrollers/analog-output/">PWM tutorial (Arduino)</a></p>
+<h2 id="overview">Overview</h2>
+<p>RGB LEDs are like three LEDs (red, green, blue) sharing one package. By varying the brightness of each channel you can mix virtually any color. In this lesson the LED starts red, fades to green, then to blue, then back to red, cycling through most of the color space.</p>
+<h2 id="components">Components</h2>
+<ul>
+<li>(1) × Elegoo UNO R3</li>
+<li>(1) × RGB LED (common cathode)</li>
+<li>(3) × 220 Ω resistors</li>
+<li>(1) × 830 tie-point breadboard</li>
+<li>(4) × male-male jumper wires</li>
+</ul>
+<h2 id="the-component">The component</h2>
+<p>Inside the usual 5 mm package sit three LEDs with separate anodes and one <strong>common cathode</strong> — the single lead connected to all three negative sides. It is the second pin from the flat side of the LED body and also the longest lead; it goes to ground. Each of the three anodes needs its own 220 Ω resistor. (Common-anode variants exist: their long lead goes to 5 V and the channels are switched LOW to light — the wiring table here matches the common-cathode LED in the kit.)</p>
+<p><img alt="The kit's common-cathode RGB LED: one leg per color plus the long common cathode." src="../images/lesson-04/rgb-led.jpg" />
+<em>The kit's common-cathode RGB LED: one leg per color plus the long common cathode.</em></p>
+<p><img alt="Internally: three LEDs (R, G, B) sharing one cathode." src="../images/lesson-04/rgb-leads.jpg" />
+<em>Internally: three LEDs (R, G, B) sharing one cathode.</em></p>
+<h2 id="theory-pwm">Theory: PWM</h2>
+<p>The UNO's digital pins are 0 V or 5 V, so how do you make a color 'half bright'? With <strong>pulse width modulation (PWM)</strong>: the pin switches on and off so fast that the LED (and your eye) averages it out. <code>analogWrite(pin, value)</code> takes a value from 0 to 255; 0 is always off, 255 always on, and 64 produces pulses that are on for roughly 25% of each cycle (~490 Hz on pins 3, 9, 10, 11; ~980 Hz on pins 5 and 6). You cannot see the flicker — only the brightness changes. Pins that support PWM are marked with a ~ on the board.</p>
+<p><img alt="PWM duty cycles: 5%, 50%, 30% — same frequency, different average power." src="../images/lesson-04/pwm.jpg" />
+<em>PWM duty cycles: 5%, 50%, 30% — same frequency, different average power.</em></p>
+<h2 id="circuit">Circuit</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>UNO pin</th>
+<th>Connect to</th>
+<th>Via</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D6 (~PWM)</td>
+<td>RED anode</td>
+<td>220 Ω resistor</td>
+</tr>
+<tr>
+<td>D5 (~PWM)</td>
+<td>GREEN anode</td>
+<td>220 Ω resistor</td>
+</tr>
+<tr>
+<td>D3 (~PWM)</td>
+<td>BLUE anode</td>
+<td>220 Ω resistor</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>Common cathode (longest lead)</td>
+<td>directly</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Schematic — three PWM pins, three resistors, common cathode to GND." src="../images/lesson-04/schematic.jpg" />
+<em>Schematic — three PWM pins, three resistors, common cathode to GND.</em></p>
+<p><img alt="Breadboard wiring." src="../images/lesson-04/wiring-diagram.jpg" />
+<em>Breadboard wiring.</em></p>
+<h2 id="sketch">Sketch</h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// Elegoo Lesson 4 - RGB LED fade (common cathode)</span>
+<span class="c1">// Pins: keep the ~PWM pins as in the schematic</span>
+<span class="cp">#define BLUE  3</span>
+<span class="cp">#define GREEN 5</span>
+<span class="cp">#define RED   6</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">delayTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w">  </span><span class="c1">// ms between fade steps</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">RED</span><span class="p">,</span><span class="w">   </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">GREEN</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">BLUE</span><span class="p">,</span><span class="w">  </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">RED</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span><span class="w">   </span><span class="c1">// start fully red</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">GREEN</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">BLUE</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">redValue</span><span class="p">,</span><span class="w"> </span><span class="n">greenValue</span><span class="p">,</span><span class="w"> </span><span class="n">blueValue</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// fade red out while bringing green up</span>
+<span class="w">  </span><span class="n">redValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">255</span><span class="p">;</span><span class="w"> </span><span class="n">greenValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">blueValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">256</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">analogWrite</span><span class="p">(</span><span class="n">RED</span><span class="p">,</span><span class="w">   </span><span class="n">redValue</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
+<span class="w">    </span><span class="n">analogWrite</span><span class="p">(</span><span class="n">GREEN</span><span class="p">,</span><span class="w"> </span><span class="n">greenValue</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="n">delayTime</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// fade green out while bringing blue up</span>
+<span class="w">  </span><span class="n">redValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">greenValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">255</span><span class="p">;</span><span class="w"> </span><span class="n">blueValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">256</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">analogWrite</span><span class="p">(</span><span class="n">GREEN</span><span class="p">,</span><span class="w"> </span><span class="n">greenValue</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
+<span class="w">    </span><span class="n">analogWrite</span><span class="p">(</span><span class="n">BLUE</span><span class="p">,</span><span class="w">  </span><span class="n">blueValue</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="n">delayTime</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// fade blue out while bringing red back up</span>
+<span class="w">  </span><span class="n">redValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">greenValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">blueValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">255</span><span class="p">;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">256</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">analogWrite</span><span class="p">(</span><span class="n">BLUE</span><span class="p">,</span><span class="w"> </span><span class="n">blueValue</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
+<span class="w">    </span><span class="n">analogWrite</span><span class="p">(</span><span class="n">RED</span><span class="p">,</span><span class="w">  </span><span class="n">redValue</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="n">delayTime</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><em><code>analogWrite</code> values run 0–255 (0 = off, 255 = full). Try mixing your own colors — set all three to the same value for white, red + green for yellow, and switch all three off for 'black'.</em></p>
+<h2 id="what-was-corrected-vs-the-original-pdf">What was corrected vs the original PDF</h2>
+<ul>
+<li>The PDF only printed fragments of this sketch (its setup and three lines of variables, with the fade loops missing). The full, working sketch is given here, keeping Elegoo's pin names and structure.</li>
+<li>Moved the <code>delayTime</code> macro out of <code>loop()</code> to the top (it was defined inside the loop in the kit file — legal but confusing).</li>
+<li>Corrected 'every 1/500 of a second' to the real PWM frequencies: pins 3/9/10/11 ≈ 490 Hz, pins 5/6 ≈ 980 Hz.</li>
+<li>Fixed the cross-reference 'as we did with in Lesson 2' → it means Lesson 3 (the resistor lesson).</li>
+<li>Clarified which lead is the common cathode and added a note for common-anode variants.</li>
+</ul>
+</article>
+<nav class="pager"><a class="pg prev" href="03-led-and-resistors.html"><span class="pg-a">←</span><span>Lesson 3: LED and resistors on a breadboard</span></a><a class="pg next" href="05-digital-inputs-push-buttons.html"><span class="pg-a">→</span><span>Lesson 5: Digital inputs: two push buttons</span></a></nav>
+<footer class="foot">
+<p>Rebuilt from the Elegoo UNO R3 tutorial for Linux · Not affiliated with Elegoo or Arduino.</p>
+</footer>
+</main>
+</div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

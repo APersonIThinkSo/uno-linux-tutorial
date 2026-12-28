@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 10: Ultrasonic distance sensor (HC-SR04) · Elegoo UNO R3 Starter Kit — Linux Edition</title>
+<meta name="description" content="Measure distance 2–400 cm with sound echoes — no library needed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300979D'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='13' font-weight='bold' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menubtn" id="menuBtn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>Elegoo UNO R3 Starter Kit — Linux Edition</a>
+  <form class="topsearch" action="../search.html" role="search">
+    <input type="search" name="q" placeholder="Search lessons…" aria-label="Search lessons">
+  </form>
+</header>
+<div id="overlay"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Lessons">
+<ol class="navlist">
+<li><a class="home" href="../index.html">Contents &amp; what changed</a></li>
+<li class="group">Lessons</li>
+<li><a class="nav" href="../lessons/00-install-arduino-ide-on-linux.html">Lesson 0: Installing the Arduino IDE on Linux</a></li>
+<li><a class="nav" href="../lessons/01-libraries-and-serial-monitor.html">Lesson 1: Adding Libraries and the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/02-blink.html">Lesson 2: Blink — your first sketch</a></li>
+<li><a class="nav" href="../lessons/03-led-and-resistors.html">Lesson 3: LED and resistors on a breadboard</a></li>
+<li><a class="nav" href="../lessons/04-rgb-led.html">Lesson 4: RGB LED with PWM color fades</a></li>
+<li><a class="nav" href="../lessons/05-digital-inputs-push-buttons.html">Lesson 5: Digital inputs: two push buttons</a></li>
+<li><a class="nav" href="../lessons/06-active-buzzer.html">Lesson 6: Active buzzer</a></li>
+<li><a class="nav" href="../lessons/07-passive-buzzer.html">Lesson 7: Passive buzzer — play a musical scale</a></li>
+<li><a class="nav" href="../lessons/08-tilt-ball-switch.html">Lesson 8: Tilt ball switch</a></li>
+<li><a class="nav" href="../lessons/09-servo.html">Lesson 9: Servo (SG90)</a></li>
+<li><a class="nav active" href="../lessons/10-ultrasonic-sensor.html">Lesson 10: Ultrasonic distance sensor (HC-SR04)</a></li>
+<li><a class="nav" href="../lessons/11-membrane-keypad.html">Lesson 11: Membrane 4×4 keypad</a></li>
+<li><a class="nav" href="../lessons/12-dht11-temperature-humidity.html">Lesson 12: DHT11 temperature &amp; humidity sensor</a></li>
+<li><a class="nav" href="../lessons/13-analog-joystick.html">Lesson 13: Analog joystick module</a></li>
+<li><a class="nav" href="../lessons/14-ir-receiver.html">Lesson 14: IR receiver module &amp; remote</a></li>
+<li><a class="nav" href="../lessons/15-max7219-dot-matrix.html">Lesson 15: MAX7219 8×8 LED dot matrix</a></li>
+<li><a class="nav" href="../lessons/16-gy521-imu.html">Lesson 16: GY-521 IMU module (MPU-6050)</a></li>
+<li><a class="nav" href="../lessons/17-pir-motion-sensor.html">Lesson 17: HC-SR501 PIR motion sensor</a></li>
+<li><a class="nav" href="../lessons/18-water-level-sensor.html">Lesson 18: Water level detection sensor</a></li>
+<li><a class="nav" href="../lessons/19-real-time-clock.html">Lesson 19: Real time clock module (DS1307 / DS3231)</a></li>
+<li><a class="nav" href="../lessons/20-sound-sensor.html">Lesson 20: Sound sensor module</a></li>
+<li><a class="nav" href="../lessons/21-rc522-rfid.html">Lesson 21: RC522 RFID module</a></li>
+<li><a class="nav" href="../lessons/22-lcd1602-display.html">Lesson 22: LCD1602 character display</a></li>
+<li><a class="nav" href="../lessons/23-thermometer.html">Lesson 23: Thermometer: thermistor + LCD</a></li>
+<li><a class="nav" href="../lessons/24-shift-register-eight-leds.html">Lesson 24: Eight LEDs with a 74HC595 shift register</a></li>
+<li><a class="nav" href="../lessons/25-serial-monitor-led-control.html">Lesson 25: Controlling the LEDs from the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/26-photocell.html">Lesson 26: Photocell (LDR): light meter</a></li>
+<li><a class="nav" href="../lessons/27-shift-register-seven-segment.html">Lesson 27: 74HC595 and a one-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/28-four-digit-seven-segment.html">Lesson 28: Four-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/29-dc-motor-l293d.html">Lesson 29: DC motor with the L293D driver</a></li>
+<li><a class="nav" href="../lessons/30-relay.html">Lesson 30: Relay: switching with an electrically-operated switch</a></li>
+<li><a class="nav" href="../lessons/31-stepper-motor.html">Lesson 31: Stepper motor (28BYJ-48 + ULN2003)</a></li>
+<li><a class="nav" href="../lessons/32-stepper-with-ir-remote.html">Lesson 32: Stepper motor controlled by the IR remote</a></li>
+<li><a class="nav" href="../lessons/33-stepper-with-rotary-encoder.html">Lesson 33: Stepper motor controlled by a rotary encoder</a></li>
+</ol>
+<p class="sidefoot">Rewritten for Linux · Arduino IDE 2.x</p>
+</nav>
+<main class="content">
+<article>
+<h1 id="lesson-10-ultrasonic-distance-sensor-hc-sr04">Lesson 10: Ultrasonic distance sensor (HC-SR04)</h1>
+<p class="crumbs"><a href="09-servo.html">← Lesson 9: Servo (SG90)</a> · <a href="11-membrane-keypad.html">Lesson 11: Membrane 4×4 keypad →</a> · <a href="../index.html">All lessons</a></p>
+<blockquote>
+<p>Measure distance 2–400 cm with sound echoes — no library needed.</p>
+</blockquote>
+<p><strong>References &amp; links:</strong> <a href="https://docs.arduino.cc/hardware/hc-sr04/">HC-SR04 datasheet (Arduino docs)</a> · <a href="https://docs.arduino.cc/language-reference/en/functions/advanced-io/pulseIn/">pulseIn() reference</a></p>
+<h2 id="overview">Overview</h2>
+<p>The HC-SR04 measures distance by bouncing ultrasound off objects: 2 cm to 400 cm, with accuracy down to about 3 mm. It is ideal for obstacle-avoiding robots, level meters and parking sensors.</p>
+<h2 id="components">Components</h2>
+<ul>
+<li>(1) × Elegoo UNO R3</li>
+<li>(1) × HC-SR04 ultrasonic module</li>
+<li>(4) × female-male jumper wires</li>
+</ul>
+<h2 id="how-it-works">How it works</h2>
+<p>Send a 10 µs HIGH pulse to the <strong>Trig</strong> pin. The module fires a burst of eight 40 kHz ultrasonic cycles and raises the <strong>Echo</strong> pin. The Echo pin stays HIGH for exactly as long as the echo took to come back. Distance = (echo time × speed of sound 340 m/s) ÷ 2 — divide by two because the sound travels out and back. In practical units: <strong>µs ÷ 58 = centimeters</strong> (or µs ÷ 148 = inches).</p>
+<p><img alt="HC-SR04 timing diagram: trigger pulse in, echo pulse out, proportional to distance." src="../images/lesson-10/timing.jpg" />
+<em>HC-SR04 timing diagram: trigger pulse in, echo pulse out, proportional to distance.</em></p>
+<p><img alt="The HC-SR04 module: two transducers (T = transmitter, R = receiver), 4 pins." src="../images/lesson-10/sr04-photo.jpg" />
+<em>The HC-SR04 module: two transducers (T = transmitter, R = receiver), 4 pins.</em></p>
+<h2 id="circuit">Circuit</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>HC-SR04 pin</th>
+<th>Connect to</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VCC</td>
+<td>5V</td>
+<td>power</td>
+</tr>
+<tr>
+<td>Trig</td>
+<td>D12</td>
+<td>10 µs trigger pulse out</td>
+</tr>
+<tr>
+<td>Echo</td>
+<td>D11</td>
+<td>echo timing pulse in</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND</td>
+<td>ground</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Schematic — Trig to D12, Echo to D11." src="../images/lesson-10/schematic.jpg" />
+<em>Schematic — Trig to D12, Echo to D11.</em></p>
+<p><img alt="Breadboard wiring." src="../images/lesson-10/wiring-diagram.jpg" />
+<em>Breadboard wiring.</em></p>
+<h2 id="sketch">Sketch</h2>
+<p>The kit's sketch uses an <code>SR04</code> helper library that only ships in the kit's code folder — this edition does the same job with the built-in <code>pulseIn()</code>, so it works everywhere:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Elegoo Lesson 10 - HC-SR04 distance (no library needed)</span>
+<span class="cp">#define TRIG_PIN 12</span>
+<span class="cp">#define ECHO_PIN 11</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">9600</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">TRIG_PIN</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">ECHO_PIN</span><span class="p">,</span><span class="w"> </span><span class="n">INPUT</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// 1) make sure the trigger is low, then pulse it 10 us</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">TRIG_PIN</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="w">  </span><span class="n">delayMicroseconds</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">TRIG_PIN</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span>
+<span class="w">  </span><span class="n">delayMicroseconds</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">TRIG_PIN</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 2) time how long Echo stays HIGH (us); timeout ~25 ms (~4 m)</span>
+<span class="w">  </span><span class="kt">long</span><span class="w"> </span><span class="n">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pulseIn</span><span class="p">(</span><span class="n">ECHO_PIN</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">,</span><span class="w"> </span><span class="mi">25000</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 3) convert to centimeters: us / 58</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">duration</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Out of range&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">duration</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">58</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot; cm&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span><span class="w">   </span><span class="c1">// keep measurements below ~10 per second</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Open the Serial Monitor (9600 baud) and see the distance update once per second. Wave your hand in front of the sensor — if the reading jumps around wildly, the surface is too angled or too soft to reflect sound cleanly.</p>
+<blockquote>
+<p>Keep at least 60 ms between measurements so the outgoing pulse does not overlap the echo of the previous one.</p>
+</blockquote>
+<h2 id="what-was-corrected-vs-the-original-pdf">What was corrected vs the original PDF</h2>
+<ul>
+<li>The original required the kit-only 'HC-SR04' library, which is not in the Library Manager. Replaced with a dependency-free pulseIn() sketch that reproduces the same behavior on the same pins (Trig D12, Echo D11 — verified from the schematic and kit code).</li>
+<li>Rewrote the garbled physics paragraph into a clear formula (µs/58 = cm) and explained the divide-by-two.</li>
+<li>Added an out-of-range check and a measurement-rate note.</li>
+</ul>
+</article>
+<nav class="pager"><a class="pg prev" href="09-servo.html"><span class="pg-a">←</span><span>Lesson 9: Servo (SG90)</span></a><a class="pg next" href="11-membrane-keypad.html"><span class="pg-a">→</span><span>Lesson 11: Membrane 4×4 keypad</span></a></nav>
+<footer class="foot">
+<p>Rebuilt from the Elegoo UNO R3 tutorial for Linux · Not affiliated with Elegoo or Arduino.</p>
+</footer>
+</main>
+</div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

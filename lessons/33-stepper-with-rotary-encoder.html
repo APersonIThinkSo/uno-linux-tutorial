@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 33: Stepper motor controlled by a rotary encoder · Elegoo UNO R3 Starter Kit — Linux Edition</title>
+<meta name="description" content="Turn the encoder to step the motor; press the knob to return to the start position.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300979D'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='13' font-weight='bold' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menubtn" id="menuBtn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>Elegoo UNO R3 Starter Kit — Linux Edition</a>
+  <form class="topsearch" action="../search.html" role="search">
+    <input type="search" name="q" placeholder="Search lessons…" aria-label="Search lessons">
+  </form>
+</header>
+<div id="overlay"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Lessons">
+<ol class="navlist">
+<li><a class="home" href="../index.html">Contents &amp; what changed</a></li>
+<li class="group">Lessons</li>
+<li><a class="nav" href="../lessons/00-install-arduino-ide-on-linux.html">Lesson 0: Installing the Arduino IDE on Linux</a></li>
+<li><a class="nav" href="../lessons/01-libraries-and-serial-monitor.html">Lesson 1: Adding Libraries and the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/02-blink.html">Lesson 2: Blink — your first sketch</a></li>
+<li><a class="nav" href="../lessons/03-led-and-resistors.html">Lesson 3: LED and resistors on a breadboard</a></li>
+<li><a class="nav" href="../lessons/04-rgb-led.html">Lesson 4: RGB LED with PWM color fades</a></li>
+<li><a class="nav" href="../lessons/05-digital-inputs-push-buttons.html">Lesson 5: Digital inputs: two push buttons</a></li>
+<li><a class="nav" href="../lessons/06-active-buzzer.html">Lesson 6: Active buzzer</a></li>
+<li><a class="nav" href="../lessons/07-passive-buzzer.html">Lesson 7: Passive buzzer — play a musical scale</a></li>
+<li><a class="nav" href="../lessons/08-tilt-ball-switch.html">Lesson 8: Tilt ball switch</a></li>
+<li><a class="nav" href="../lessons/09-servo.html">Lesson 9: Servo (SG90)</a></li>
+<li><a class="nav" href="../lessons/10-ultrasonic-sensor.html">Lesson 10: Ultrasonic distance sensor (HC-SR04)</a></li>
+<li><a class="nav" href="../lessons/11-membrane-keypad.html">Lesson 11: Membrane 4×4 keypad</a></li>
+<li><a class="nav" href="../lessons/12-dht11-temperature-humidity.html">Lesson 12: DHT11 temperature &amp; humidity sensor</a></li>
+<li><a class="nav" href="../lessons/13-analog-joystick.html">Lesson 13: Analog joystick module</a></li>
+<li><a class="nav" href="../lessons/14-ir-receiver.html">Lesson 14: IR receiver module &amp; remote</a></li>
+<li><a class="nav" href="../lessons/15-max7219-dot-matrix.html">Lesson 15: MAX7219 8×8 LED dot matrix</a></li>
+<li><a class="nav" href="../lessons/16-gy521-imu.html">Lesson 16: GY-521 IMU module (MPU-6050)</a></li>
+<li><a class="nav" href="../lessons/17-pir-motion-sensor.html">Lesson 17: HC-SR501 PIR motion sensor</a></li>
+<li><a class="nav" href="../lessons/18-water-level-sensor.html">Lesson 18: Water level detection sensor</a></li>
+<li><a class="nav" href="../lessons/19-real-time-clock.html">Lesson 19: Real time clock module (DS1307 / DS3231)</a></li>
+<li><a class="nav" href="../lessons/20-sound-sensor.html">Lesson 20: Sound sensor module</a></li>
+<li><a class="nav" href="../lessons/21-rc522-rfid.html">Lesson 21: RC522 RFID module</a></li>
+<li><a class="nav" href="../lessons/22-lcd1602-display.html">Lesson 22: LCD1602 character display</a></li>
+<li><a class="nav" href="../lessons/23-thermometer.html">Lesson 23: Thermometer: thermistor + LCD</a></li>
+<li><a class="nav" href="../lessons/24-shift-register-eight-leds.html">Lesson 24: Eight LEDs with a 74HC595 shift register</a></li>
+<li><a class="nav" href="../lessons/25-serial-monitor-led-control.html">Lesson 25: Controlling the LEDs from the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/26-photocell.html">Lesson 26: Photocell (LDR): light meter</a></li>
+<li><a class="nav" href="../lessons/27-shift-register-seven-segment.html">Lesson 27: 74HC595 and a one-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/28-four-digit-seven-segment.html">Lesson 28: Four-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/29-dc-motor-l293d.html">Lesson 29: DC motor with the L293D driver</a></li>
+<li><a class="nav" href="../lessons/30-relay.html">Lesson 30: Relay: switching with an electrically-operated switch</a></li>
+<li><a class="nav" href="../lessons/31-stepper-motor.html">Lesson 31: Stepper motor (28BYJ-48 + ULN2003)</a></li>
+<li><a class="nav" href="../lessons/32-stepper-with-ir-remote.html">Lesson 32: Stepper motor controlled by the IR remote</a></li>
+<li><a class="nav active" href="../lessons/33-stepper-with-rotary-encoder.html">Lesson 33: Stepper motor controlled by a rotary encoder</a></li>
+</ol>
+<p class="sidefoot">Rewritten for Linux · Arduino IDE 2.x</p>
+</nav>
+<main class="content">
+<article>
+<h1 id="lesson-33-stepper-motor-controlled-by-a-rotary-encoder">Lesson 33: Stepper motor controlled by a rotary encoder</h1>
+<p class="crumbs"><a href="32-stepper-with-ir-remote.html">← Lesson 32: Stepper motor controlled by the IR remote</a> · <a href="../index.html">All lessons</a></p>
+<blockquote>
+<p>Turn the encoder to step the motor; press the knob to return to the start position.</p>
+</blockquote>
+<p><strong>References &amp; links:</strong> <a href="https://lastminuteengineers.com/rotary-encoder-arduino-tutorial/">Rotary encoders (last minute engineers)</a> · <a href="https://docs.arduino.cc/language-reference/en/functions/interrupts/attachInterrupt/">attachInterrupt() reference</a></p>
+<h2 id="overview">Overview</h2>
+<p>A rotary encoder converts shaft rotation into digital pulses — perfect for precise, unlimited rotation input. This lesson uses the kit's incremental encoder to command the stepper: turn the knob one way and the motor follows; press the knob and the motor walks back to its starting position.</p>
+<h2 id="components">Components</h2>
+<ul>
+<li>(1) × Elegoo UNO R3</li>
+<li>(1) × 830 tie-point breadboard</li>
+<li>(1) × rotary encoder module</li>
+<li>(1) × ULN2003 driver module + 28BYJ-48 stepper</li>
+<li>(1) × breadboard power supply module + 9 V 1 A adapter</li>
+<li>(9) × female-male + (1) × male-male jumper wires</li>
+</ul>
+<p><img alt="The rotary encoder module: CLK, DT, SW, VCC, GND." src="../images/lesson-33/encoder.jpg" />
+<em>The rotary encoder module: CLK, DT, SW, VCC, GND.</em></p>
+<h2 id="how-it-works">How it works</h2>
+<p>The encoder's CLK and DT pins emit quadrature pulses — two square waves offset by 90°. Which wave leads tells you the direction. The sketch catches each CLK edge with an interrupt, reads DT to decide CW/CCW, and steps the motor 50 micro-steps per detent. The SW pin goes LOW when the knob is pressed (pull-up enabled).</p>
+<h2 id="circuit">Circuit</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Encoder pin</th>
+<th>Connect to</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLK</td>
+<td>D2</td>
+<td>interrupt pin (UNO pin 2)</td>
+</tr>
+<tr>
+<td>DT</td>
+<td>D3</td>
+<td>direction bit</td>
+</tr>
+<tr>
+<td>SW</td>
+<td>D4</td>
+<td>press switch, INPUT_PULLUP</td>
+</tr>
+<tr>
+<td>VCC / GND</td>
+<td>UNO 5V / GND</td>
+<td>power</td>
+</tr>
+<tr>
+<td>ULN2003 IN1-IN4</td>
+<td>UNO D8-D11</td>
+<td>stepper, powered from the supply module</td>
+</tr>
+<tr>
+<td>UNO GND</td>
+<td>power-module GND</td>
+<td>shared reference</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Schematic — encoder on D2-D4, stepper on D8-D11." src="../images/lesson-33/schematic.jpg" />
+<em>Schematic — encoder on D2-D4, stepper on D8-D11.</em></p>
+<p><img alt="Breadboard wiring." src="../images/lesson-33/wiring-diagram.jpg" />
+<em>Breadboard wiring.</em></p>
+<h2 id="sketch">Sketch</h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// Elegoo Lesson 33 - Stepper + rotary encoder</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Stepper.h&gt;</span>
+
+<span class="cp">#define STEPS 32   </span><span class="c1">// internal-shaft steps; 2048 internal steps = 1 output rev</span>
+
+<span class="k">volatile</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">turnDetected</span><span class="p">;</span>
+<span class="k">volatile</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">rotationDirection</span><span class="p">;</span><span class="w">   </span><span class="c1">// true = CW</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PIN_CLK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">   </span><span class="c1">// interrupts on D2</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PIN_DT</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">PIN_SW</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">rotaryPosition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">  </span><span class="c1">// detents away from start</span>
+
+<span class="c1">// In1, In2, In3, In4 in the sequence 1-3-2-4</span>
+<span class="n">Stepper</span><span class="w"> </span><span class="nf">small_stepper</span><span class="p">(</span><span class="n">STEPS</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">11</span><span class="p">);</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">isr</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// interrupt service routine - keep it short!</span>
+<span class="w">  </span><span class="c1">// simple debounce: ignore edges closer than a few microseconds</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">lastInterrupt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">now</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lastInterrupt</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">  </span><span class="n">lastInterrupt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">rotationDirection</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">digitalRead</span><span class="p">(</span><span class="n">PIN_DT</span><span class="p">);</span><span class="w">   </span><span class="c1">// which wave leads</span>
+<span class="w">  </span><span class="n">turnDetected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">PIN_CLK</span><span class="p">,</span><span class="w"> </span><span class="n">INPUT_PULLUP</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">PIN_DT</span><span class="p">,</span><span class="w"> </span><span class="n">INPUT_PULLUP</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">PIN_SW</span><span class="p">,</span><span class="w"> </span><span class="n">INPUT_PULLUP</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">attachInterrupt</span><span class="p">(</span><span class="n">digitalPinToInterrupt</span><span class="p">(</span><span class="n">PIN_CLK</span><span class="p">),</span><span class="w"> </span><span class="n">isr</span><span class="p">,</span><span class="w"> </span><span class="n">FALLING</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">9600</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">small_stepper</span><span class="p">.</span><span class="n">setSpeed</span><span class="p">(</span><span class="mi">700</span><span class="p">);</span><span class="w">   </span><span class="c1">// with STEPS=32 this is ~370 micro-steps/s</span>
+
+<span class="w">  </span><span class="c1">// press the knob: walk back to the start position</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">digitalRead</span><span class="p">(</span><span class="n">PIN_SW</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">LOW</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">rotaryPosition</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">small_stepper</span><span class="p">.</span><span class="n">step</span><span class="p">(</span><span class="o">-</span><span class="n">rotaryPosition</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">50</span><span class="p">);</span>
+<span class="w">    </span><span class="n">rotaryPosition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Back to start&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">turnDetected</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">turnDetected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rotationDirection</span><span class="p">)</span><span class="w"> </span><span class="n">rotaryPosition</span><span class="o">++</span><span class="p">;</span><span class="w">   </span><span class="c1">// one way</span>
+<span class="w">    </span><span class="k">else</span><span class="w">                   </span><span class="n">rotaryPosition</span><span class="o">--</span><span class="p">;</span><span class="w">   </span><span class="c1">// the other</span>
+
+<span class="w">    </span><span class="n">small_stepper</span><span class="p">.</span><span class="n">step</span><span class="p">(</span><span class="n">rotationDirection</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">-50</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">&quot;Position: &quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">rotaryPosition</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Upload, then turn the knob: the motor follows every detent and the Serial Monitor tracks the position count. Press the knob and the motor unwinds back to zero. Two corrections versus the kit's sketch: <code>digitalPinToInterrupt(2)</code> replaces the hard-coded <code>interrupt 0</code> (portable and correct), and the debounce no longer uses <code>delay()</code> inside the ISR — <code>delay()</code> inside an interrupt handler is broken practice (it relies on the timer interrupt it blocks).</p>
+<h2 id="what-was-corrected-vs-the-original-pdf">What was corrected vs the original PDF</h2>
+<ul>
+<li>Replaced <code>attachInterrupt(0, …)</code> with <code>attachInterrupt(digitalPinToInterrupt(PIN_CLK), …)</code> — the numeric form is deprecated and UNO-unfriendly.</li>
+<li>Removed <code>delay(4)</code> from the ISR (it never works reliably inside an interrupt) and debounce with a timestamp instead.</li>
+<li>Switched encoder pins to INPUT_PULLUP for clean quadrature levels.</li>
+<li>Explained the 50-steps-per-detent trick and the 1-3-2-4 coil sequence instead of leaving them magic.</li>
+</ul>
+</article>
+<nav class="pager"><a class="pg prev" href="32-stepper-with-ir-remote.html"><span class="pg-a">←</span><span>Lesson 32: Stepper motor controlled by the IR remote</span></a><a class="pg next" href="../index.html"><span class="pg-a">→</span><span>Back to all lessons</span></a></nav>
+<footer class="foot">
+<p>Rebuilt from the Elegoo UNO R3 tutorial for Linux · Not affiliated with Elegoo or Arduino.</p>
+</footer>
+</main>
+</div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

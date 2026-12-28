@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11: Membrane 4×4 keypad · Elegoo UNO R3 Starter Kit — Linux Edition</title>
+<meta name="description" content="Read 16 keys with 8 pins using the Keypad library and the matrix encoding scheme.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300979D'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='13' font-weight='bold' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menubtn" id="menuBtn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>Elegoo UNO R3 Starter Kit — Linux Edition</a>
+  <form class="topsearch" action="../search.html" role="search">
+    <input type="search" name="q" placeholder="Search lessons…" aria-label="Search lessons">
+  </form>
+</header>
+<div id="overlay"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Lessons">
+<ol class="navlist">
+<li><a class="home" href="../index.html">Contents &amp; what changed</a></li>
+<li class="group">Lessons</li>
+<li><a class="nav" href="../lessons/00-install-arduino-ide-on-linux.html">Lesson 0: Installing the Arduino IDE on Linux</a></li>
+<li><a class="nav" href="../lessons/01-libraries-and-serial-monitor.html">Lesson 1: Adding Libraries and the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/02-blink.html">Lesson 2: Blink — your first sketch</a></li>
+<li><a class="nav" href="../lessons/03-led-and-resistors.html">Lesson 3: LED and resistors on a breadboard</a></li>
+<li><a class="nav" href="../lessons/04-rgb-led.html">Lesson 4: RGB LED with PWM color fades</a></li>
+<li><a class="nav" href="../lessons/05-digital-inputs-push-buttons.html">Lesson 5: Digital inputs: two push buttons</a></li>
+<li><a class="nav" href="../lessons/06-active-buzzer.html">Lesson 6: Active buzzer</a></li>
+<li><a class="nav" href="../lessons/07-passive-buzzer.html">Lesson 7: Passive buzzer — play a musical scale</a></li>
+<li><a class="nav" href="../lessons/08-tilt-ball-switch.html">Lesson 8: Tilt ball switch</a></li>
+<li><a class="nav" href="../lessons/09-servo.html">Lesson 9: Servo (SG90)</a></li>
+<li><a class="nav" href="../lessons/10-ultrasonic-sensor.html">Lesson 10: Ultrasonic distance sensor (HC-SR04)</a></li>
+<li><a class="nav active" href="../lessons/11-membrane-keypad.html">Lesson 11: Membrane 4×4 keypad</a></li>
+<li><a class="nav" href="../lessons/12-dht11-temperature-humidity.html">Lesson 12: DHT11 temperature &amp; humidity sensor</a></li>
+<li><a class="nav" href="../lessons/13-analog-joystick.html">Lesson 13: Analog joystick module</a></li>
+<li><a class="nav" href="../lessons/14-ir-receiver.html">Lesson 14: IR receiver module &amp; remote</a></li>
+<li><a class="nav" href="../lessons/15-max7219-dot-matrix.html">Lesson 15: MAX7219 8×8 LED dot matrix</a></li>
+<li><a class="nav" href="../lessons/16-gy521-imu.html">Lesson 16: GY-521 IMU module (MPU-6050)</a></li>
+<li><a class="nav" href="../lessons/17-pir-motion-sensor.html">Lesson 17: HC-SR501 PIR motion sensor</a></li>
+<li><a class="nav" href="../lessons/18-water-level-sensor.html">Lesson 18: Water level detection sensor</a></li>
+<li><a class="nav" href="../lessons/19-real-time-clock.html">Lesson 19: Real time clock module (DS1307 / DS3231)</a></li>
+<li><a class="nav" href="../lessons/20-sound-sensor.html">Lesson 20: Sound sensor module</a></li>
+<li><a class="nav" href="../lessons/21-rc522-rfid.html">Lesson 21: RC522 RFID module</a></li>
+<li><a class="nav" href="../lessons/22-lcd1602-display.html">Lesson 22: LCD1602 character display</a></li>
+<li><a class="nav" href="../lessons/23-thermometer.html">Lesson 23: Thermometer: thermistor + LCD</a></li>
+<li><a class="nav" href="../lessons/24-shift-register-eight-leds.html">Lesson 24: Eight LEDs with a 74HC595 shift register</a></li>
+<li><a class="nav" href="../lessons/25-serial-monitor-led-control.html">Lesson 25: Controlling the LEDs from the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/26-photocell.html">Lesson 26: Photocell (LDR): light meter</a></li>
+<li><a class="nav" href="../lessons/27-shift-register-seven-segment.html">Lesson 27: 74HC595 and a one-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/28-four-digit-seven-segment.html">Lesson 28: Four-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/29-dc-motor-l293d.html">Lesson 29: DC motor with the L293D driver</a></li>
+<li><a class="nav" href="../lessons/30-relay.html">Lesson 30: Relay: switching with an electrically-operated switch</a></li>
+<li><a class="nav" href="../lessons/31-stepper-motor.html">Lesson 31: Stepper motor (28BYJ-48 + ULN2003)</a></li>
+<li><a class="nav" href="../lessons/32-stepper-with-ir-remote.html">Lesson 32: Stepper motor controlled by the IR remote</a></li>
+<li><a class="nav" href="../lessons/33-stepper-with-rotary-encoder.html">Lesson 33: Stepper motor controlled by a rotary encoder</a></li>
+</ol>
+<p class="sidefoot">Rewritten for Linux · Arduino IDE 2.x</p>
+</nav>
+<main class="content">
+<article>
+<h1 id="lesson-11-membrane-44-keypad">Lesson 11: Membrane 4×4 keypad</h1>
+<p class="crumbs"><a href="10-ultrasonic-sensor.html">← Lesson 10: Ultrasonic distance sensor (HC-SR04)</a> · <a href="12-dht11-temperature-humidity.html">Lesson 12: DHT11 temperature &amp; humidity sensor →</a> · <a href="../index.html">All lessons</a></p>
+<blockquote>
+<p>Read 16 keys with 8 pins using the Keypad library and the matrix encoding scheme.</p>
+</blockquote>
+<p><strong>References &amp; links:</strong> <a href="https://docs.arduino.cc/libraries/keypad/">Keypad library (Arduino Library Manager)</a> · <a href="https://learn.adafruit.com/matrix-keypad">Matrix keypad tutorial (Adafruit)</a></p>
+<h2 id="overview">Overview</h2>
+<p>Keypads appear everywhere — phones, microwaves, door locks. The 4×4 membrane keypad in the kit has 16 keys (0–9, A–D, *, #) but only 8 output pins. That is the matrix trick: the keys sit at the crossings of 4 row and 4 column wires, so 16 keys need just 8 lines instead of 17. The library scans rows and columns to work out which key was pressed.</p>
+<h2 id="components">Components</h2>
+<ul>
+<li>(1) × Elegoo UNO R3</li>
+<li>(1) × membrane switch module (4×4 keypad)</li>
+<li>(8) × male-male jumper wires</li>
+</ul>
+<p><img alt="The 4×4 membrane keypad and its 8-pin ribbon." src="../images/lesson-11/keypad.jpg" />
+<em>The 4×4 membrane keypad and its 8-pin ribbon.</em></p>
+<h2 id="circuit">Circuit</h2>
+<p>Connect keypad pin 1 to D9, pin 2 to D8, and so on down to pin 8 → D2:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Keypad pin</th>
+<th>UNO pin</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>D9</td>
+<td>row 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>D8</td>
+<td>row 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>D7</td>
+<td>row 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>D6</td>
+<td>row 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>D5</td>
+<td>column 1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>D4</td>
+<td>column 2</td>
+</tr>
+<tr>
+<td>7</td>
+<td>D3</td>
+<td>column 3</td>
+</tr>
+<tr>
+<td>8</td>
+<td>D2</td>
+<td>column 4</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="The kit's own keypad-pin → Arduino-pin table." src="../images/lesson-11/table.jpg" />
+<em>The kit's own keypad-pin → Arduino-pin table.</em></p>
+<p><img alt="Schematic — keypad rows/columns to D9-D2." src="../images/lesson-11/schematic.jpg" />
+<em>Schematic — keypad rows/columns to D9-D2.</em></p>
+<p><img alt="Breadboard wiring with the ribbon cable." src="../images/lesson-11/wiring-diagram.jpg" />
+<em>Breadboard wiring with the ribbon cable.</em></p>
+<h2 id="sketch">Sketch</h2>
+<p>Install the <strong>Keypad</strong> library (Lesson 1) first:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Elegoo Lesson 11 - Membrane Keypad</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Keypad.h&gt;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">byte</span><span class="w"> </span><span class="n">ROWS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">  </span><span class="c1">// four rows</span>
+<span class="k">const</span><span class="w"> </span><span class="n">byte</span><span class="w"> </span><span class="n">COLS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">  </span><span class="c1">// four columns</span>
+
+<span class="c1">// the key layout, matching the printed keypad</span>
+<span class="kt">char</span><span class="w"> </span><span class="n">keys</span><span class="p">[</span><span class="n">ROWS</span><span class="p">][</span><span class="n">COLS</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">{</span><span class="sc">&#39;1&#39;</span><span class="p">,</span><span class="sc">&#39;2&#39;</span><span class="p">,</span><span class="sc">&#39;3&#39;</span><span class="p">,</span><span class="sc">&#39;A&#39;</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="sc">&#39;4&#39;</span><span class="p">,</span><span class="sc">&#39;5&#39;</span><span class="p">,</span><span class="sc">&#39;6&#39;</span><span class="p">,</span><span class="sc">&#39;B&#39;</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="sc">&#39;7&#39;</span><span class="p">,</span><span class="sc">&#39;8&#39;</span><span class="p">,</span><span class="sc">&#39;9&#39;</span><span class="p">,</span><span class="sc">&#39;C&#39;</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="sc">&#39;*&#39;</span><span class="p">,</span><span class="sc">&#39;0&#39;</span><span class="p">,</span><span class="sc">&#39;#&#39;</span><span class="p">,</span><span class="sc">&#39;D&#39;</span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="n">byte</span><span class="w"> </span><span class="n">rowPins</span><span class="p">[</span><span class="n">ROWS</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">};</span><span class="w">  </span><span class="c1">// keypad pins 1-4 -&gt; D9-D6</span>
+<span class="n">byte</span><span class="w"> </span><span class="n">colPins</span><span class="p">[</span><span class="n">COLS</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">};</span><span class="w">  </span><span class="c1">// keypad pins 5-8 -&gt; D5-D2</span>
+
+<span class="n">Keypad</span><span class="w"> </span><span class="n">customKeypad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Keypad</span><span class="p">(</span><span class="n">makeKeymap</span><span class="p">(</span><span class="n">keys</span><span class="p">),</span><span class="w"> </span><span class="n">rowPins</span><span class="p">,</span><span class="w"> </span><span class="n">colPins</span><span class="p">,</span><span class="w"> </span><span class="n">ROWS</span><span class="p">,</span><span class="w"> </span><span class="n">COLS</span><span class="p">);</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">9600</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">customKeypad</span><span class="p">.</span><span class="n">getKey</span><span class="p">();</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                       </span><span class="c1">// 0 = no key pressed</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">key</span><span class="p">);</span><span class="w">           </span><span class="c1">// show the pressed key</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Upload, open the Serial Monitor (9600), and every key you press appears in the output. The <code>Keypad</code> library also supports <code>getKeys()</code> for multi-key detection and event handlers — see its documentation for more.</p>
+<h2 id="what-was-corrected-vs-the-original-pdf">What was corrected vs the original PDF</h2>
+<ul>
+<li>No technical errors in the original wiring/code, but the sketch itself was never printed — it is now included in full.</li>
+<li>Clarified which keypad pins are rows and which are columns, matching both the kit's table and the Keypad library example.</li>
+<li>Added the Library Manager name (Keypad) and a multi-key pointer.</li>
+</ul>
+</article>
+<nav class="pager"><a class="pg prev" href="10-ultrasonic-sensor.html"><span class="pg-a">←</span><span>Lesson 10: Ultrasonic distance sensor (HC-SR04)</span></a><a class="pg next" href="12-dht11-temperature-humidity.html"><span class="pg-a">→</span><span>Lesson 12: DHT11 temperature &amp; humidity sensor</span></a></nav>
+<footer class="foot">
+<p>Rebuilt from the Elegoo UNO R3 tutorial for Linux · Not affiliated with Elegoo or Arduino.</p>
+</footer>
+</main>
+</div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

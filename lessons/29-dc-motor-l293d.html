@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 29: DC motor with the L293D driver · Elegoo UNO R3 Starter Kit — Linux Edition</title>
+<meta name="description" content="Drive a small DC motor safely: direction control and PWM speed with an L293D half-H bridge.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300979D'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='13' font-weight='bold' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menubtn" id="menuBtn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>Elegoo UNO R3 Starter Kit — Linux Edition</a>
+  <form class="topsearch" action="../search.html" role="search">
+    <input type="search" name="q" placeholder="Search lessons…" aria-label="Search lessons">
+  </form>
+</header>
+<div id="overlay"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Lessons">
+<ol class="navlist">
+<li><a class="home" href="../index.html">Contents &amp; what changed</a></li>
+<li class="group">Lessons</li>
+<li><a class="nav" href="../lessons/00-install-arduino-ide-on-linux.html">Lesson 0: Installing the Arduino IDE on Linux</a></li>
+<li><a class="nav" href="../lessons/01-libraries-and-serial-monitor.html">Lesson 1: Adding Libraries and the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/02-blink.html">Lesson 2: Blink — your first sketch</a></li>
+<li><a class="nav" href="../lessons/03-led-and-resistors.html">Lesson 3: LED and resistors on a breadboard</a></li>
+<li><a class="nav" href="../lessons/04-rgb-led.html">Lesson 4: RGB LED with PWM color fades</a></li>
+<li><a class="nav" href="../lessons/05-digital-inputs-push-buttons.html">Lesson 5: Digital inputs: two push buttons</a></li>
+<li><a class="nav" href="../lessons/06-active-buzzer.html">Lesson 6: Active buzzer</a></li>
+<li><a class="nav" href="../lessons/07-passive-buzzer.html">Lesson 7: Passive buzzer — play a musical scale</a></li>
+<li><a class="nav" href="../lessons/08-tilt-ball-switch.html">Lesson 8: Tilt ball switch</a></li>
+<li><a class="nav" href="../lessons/09-servo.html">Lesson 9: Servo (SG90)</a></li>
+<li><a class="nav" href="../lessons/10-ultrasonic-sensor.html">Lesson 10: Ultrasonic distance sensor (HC-SR04)</a></li>
+<li><a class="nav" href="../lessons/11-membrane-keypad.html">Lesson 11: Membrane 4×4 keypad</a></li>
+<li><a class="nav" href="../lessons/12-dht11-temperature-humidity.html">Lesson 12: DHT11 temperature &amp; humidity sensor</a></li>
+<li><a class="nav" href="../lessons/13-analog-joystick.html">Lesson 13: Analog joystick module</a></li>
+<li><a class="nav" href="../lessons/14-ir-receiver.html">Lesson 14: IR receiver module &amp; remote</a></li>
+<li><a class="nav" href="../lessons/15-max7219-dot-matrix.html">Lesson 15: MAX7219 8×8 LED dot matrix</a></li>
+<li><a class="nav" href="../lessons/16-gy521-imu.html">Lesson 16: GY-521 IMU module (MPU-6050)</a></li>
+<li><a class="nav" href="../lessons/17-pir-motion-sensor.html">Lesson 17: HC-SR501 PIR motion sensor</a></li>
+<li><a class="nav" href="../lessons/18-water-level-sensor.html">Lesson 18: Water level detection sensor</a></li>
+<li><a class="nav" href="../lessons/19-real-time-clock.html">Lesson 19: Real time clock module (DS1307 / DS3231)</a></li>
+<li><a class="nav" href="../lessons/20-sound-sensor.html">Lesson 20: Sound sensor module</a></li>
+<li><a class="nav" href="../lessons/21-rc522-rfid.html">Lesson 21: RC522 RFID module</a></li>
+<li><a class="nav" href="../lessons/22-lcd1602-display.html">Lesson 22: LCD1602 character display</a></li>
+<li><a class="nav" href="../lessons/23-thermometer.html">Lesson 23: Thermometer: thermistor + LCD</a></li>
+<li><a class="nav" href="../lessons/24-shift-register-eight-leds.html">Lesson 24: Eight LEDs with a 74HC595 shift register</a></li>
+<li><a class="nav" href="../lessons/25-serial-monitor-led-control.html">Lesson 25: Controlling the LEDs from the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/26-photocell.html">Lesson 26: Photocell (LDR): light meter</a></li>
+<li><a class="nav" href="../lessons/27-shift-register-seven-segment.html">Lesson 27: 74HC595 and a one-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/28-four-digit-seven-segment.html">Lesson 28: Four-digit 7-segment display</a></li>
+<li><a class="nav active" href="../lessons/29-dc-motor-l293d.html">Lesson 29: DC motor with the L293D driver</a></li>
+<li><a class="nav" href="../lessons/30-relay.html">Lesson 30: Relay: switching with an electrically-operated switch</a></li>
+<li><a class="nav" href="../lessons/31-stepper-motor.html">Lesson 31: Stepper motor (28BYJ-48 + ULN2003)</a></li>
+<li><a class="nav" href="../lessons/32-stepper-with-ir-remote.html">Lesson 32: Stepper motor controlled by the IR remote</a></li>
+<li><a class="nav" href="../lessons/33-stepper-with-rotary-encoder.html">Lesson 33: Stepper motor controlled by a rotary encoder</a></li>
+</ol>
+<p class="sidefoot">Rewritten for Linux · Arduino IDE 2.x</p>
+</nav>
+<main class="content">
+<article>
+<h1 id="lesson-29-dc-motor-with-the-l293d-driver">Lesson 29: DC motor with the L293D driver</h1>
+<p class="crumbs"><a href="28-four-digit-seven-segment.html">← Lesson 28: Four-digit 7-segment display</a> · <a href="30-relay.html">Lesson 30: Relay: switching with an electrically-operated switch →</a> · <a href="../index.html">All lessons</a></p>
+<blockquote>
+<p>Drive a small DC motor safely: direction control and PWM speed with an L293D half-H bridge.</p>
+</blockquote>
+<p><strong>References &amp; links:</strong> <a href="https://www.ti.com/lit/ds/symlink/l293d.pdf">L293D datasheet (Texas Instruments)</a> · <a href="https://learn.sparkfun.com/tutorials/how-to-power-a-project">Breadboard power supply notes</a></p>
+<h2 id="overview">Overview</h2>
+<p>A DC motor draws far more current than an UNO pin can supply — connecting one directly would damage the board. The L293D chip solves this: it is a dual full-H driver, so it can run a motor in either direction and switch it on/off, with its own power supply for the motor. This lesson drives the kit's fan motor.</p>
+<h2 id="components">Components</h2>
+<ul>
+<li>(1) × Elegoo UNO R3</li>
+<li>(1) × 830 tie-point breadboard</li>
+<li>(1) × L293D IC</li>
+<li>(1) × fan blade + 3–6 V DC motor</li>
+<li>(1) × breadboard power supply module</li>
+<li>(1) × 9 V 1 A power adapter</li>
+<li>(5) × male-male jumper wires</li>
+</ul>
+<p><img alt="The breadboard power supply: 6.5–9 V in, jumper-selectable 3.3/5 V out per rail, 700 mA max." src="../images/lesson-29/psu.jpg" />
+<em>The breadboard power supply: 6.5–9 V in, jumper-selectable 3.3/5 V out per rail, 700 mA max.</em></p>
+<p><img alt="Mount the supply straddling the breadboard — + to the red line, − to the blue line." src="../images/lesson-29/psu-breadboard.jpg" />
+<em>Mount the supply straddling the breadboard — + to the red line, − to the blue line.</em></p>
+<p><img alt="The L293D: one motor per half of the chip; internal clamp diodes protect against kickback." src="../images/lesson-29/l293d.jpg" />
+<em>The L293D: one motor per half of the chip; internal clamp diodes protect against kickback.</em></p>
+<h2 id="power-first">Power first</h2>
+<p>Fit the power-supply module so its − pin lines up with the breadboard's <strong>blue</strong> rail and its + pin with the <strong>red</strong> rail — reversed power is the classic beginner disaster. Feed it with the 9 V adapter, and set the jumper on the motor's rail to <strong>5 V</strong>. The module switches each rail independently and tops out at about 700 mA.</p>
+<h2 id="the-l293d">The L293D</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>L293D spec</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motor supply (VCC2)</td>
+<td>4.5–36 V</td>
+</tr>
+<tr>
+<td>Logic supply (VCC1)</td>
+<td>5 V</td>
+</tr>
+<tr>
+<td>Output current</td>
+<td>600 mA per channel (1.2 A peak)</td>
+</tr>
+<tr>
+<td>Protection</td>
+<td>internal clamp diodes, thermal shutdown</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each half of the chip drives one motor: a direction pair (IN1/IN2) and an enable input. Both inputs HIGH/LOW together stop the motor; HIGH/LOW spins it one way, LOW/HIGH the other. The enable pin gates everything — and since it is speed-controllable, feed it a PWM signal for throttle.</p>
+<h2 id="circuit">Circuit</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>L293D pin</th>
+<th>Connect to</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EN1,2 (pin 1)</td>
+<td>UNO D5</td>
+<td>PWM speed control</td>
+</tr>
+<tr>
+<td>IN1 (pin 2)</td>
+<td>UNO D3</td>
+<td>direction bit A</td>
+</tr>
+<tr>
+<td>IN2 (pin 7)</td>
+<td>UNO D4</td>
+<td>direction bit B</td>
+</tr>
+<tr>
+<td>VCC1 (pin 16)</td>
+<td>UNO 5V</td>
+<td>logic power</td>
+</tr>
+<tr>
+<td>VCC2 (pin 8)</td>
+<td>power-module 5V rail</td>
+<td>motor power — NOT the UNO's 5 V</td>
+</tr>
+<tr>
+<td>GND (pins 4, 5)</td>
+<td>GND rail</td>
+<td>also ties UNO ground to motor ground</td>
+</tr>
+<tr>
+<td>OUT1, OUT2 (pins 3, 6)</td>
+<td>motor terminals</td>
+<td>the DC motor</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Schematic — EN→D5, IN1→D3, IN2→D4; motor power from the supply module." src="../images/lesson-29/schematic.jpg" />
+<em>Schematic — EN→D5, IN1→D3, IN2→D4; motor power from the supply module.</em></p>
+<p><img alt="Breadboard wiring." src="../images/lesson-29/wiring-diagram.jpg" />
+<em>Breadboard wiring.</em></p>
+<blockquote>
+<p>The UNO and the motor supply must share ground (the GND wires do that). Never connect a motor straight to a UNO pin — the inductive kickback when it switches off will damage the board.</p>
+</blockquote>
+<h2 id="sketch">Sketch</h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// Elegoo Lesson 29 - DC motor via L293D</span>
+<span class="cp">#define ENABLE 5   </span><span class="c1">// PWM pin</span>
+<span class="cp">#define DIRA   3   </span><span class="c1">// direction A</span>
+<span class="cp">#define DIRB   4   </span><span class="c1">// direction B</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">ENABLE</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">DIRA</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">DIRB</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">9600</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// one way, then reverse, five times, slowly</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;One way, then reverse&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">ENABLE</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">DIRA</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span><span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">DIRB</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span><span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<span class="w">    </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">DIRA</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span><span class="w">   </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">DIRB</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span><span class="w"> </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">ENABLE</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">2000</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// fast, then slow PWM ramp</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;PWM speed ramp&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">DIRA</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span><span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">DIRB</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">255</span><span class="p">;</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">analogWrite</span><span class="p">(</span><span class="n">ENABLE</span><span class="p">,</span><span class="w"> </span><span class="n">speed</span><span class="p">);</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">50</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">255</span><span class="p">;</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">analogWrite</span><span class="p">(</span><span class="n">ENABLE</span><span class="p">,</span><span class="w"> </span><span class="n">speed</span><span class="p">);</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">50</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;Stop&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">ENABLE</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">10000</span><span class="p">);</span><span class="w">   </span><span class="c1">// pause before the next cycle</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Upload, switch the power module on, and watch the fan: slow reversals, then a PWM ramp from stop to full speed and back. <code>analogWrite(ENABLE, 128)</code> runs the motor at roughly half speed — that is the throttle.</p>
+<h2 id="what-was-corrected-vs-the-original-pdf">What was corrected vs the original PDF</h2>
+<ul>
+<li>Pin numbers are now explicit: the kit's sketch uses ENABLE=5, DIRA=3, DIRB=4 (the PDF's prose described a different 5/6/7 example from the chip's datasheet chapter).</li>
+<li>Made the dual-supply wiring unambiguous: VCC1 from the UNO, VCC2 from the power module, shared ground.</li>
+<li>Condensed the L293D datasheet dump into a spec table and an explanation of how direction pairs work.</li>
+</ul>
+</article>
+<nav class="pager"><a class="pg prev" href="28-four-digit-seven-segment.html"><span class="pg-a">←</span><span>Lesson 28: Four-digit 7-segment display</span></a><a class="pg next" href="30-relay.html"><span class="pg-a">→</span><span>Lesson 30: Relay: switching with an electrically-operated switch</span></a></nav>
+<footer class="foot">
+<p>Rebuilt from the Elegoo UNO R3 tutorial for Linux · Not affiliated with Elegoo or Arduino.</p>
+</footer>
+</main>
+</div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

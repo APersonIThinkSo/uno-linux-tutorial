@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 31: Stepper motor (28BYJ-48 + ULN2003) · Elegoo UNO R3 Starter Kit — Linux Edition</title>
+<meta name="description" content="Rotate the 28BYJ-48 exactly one revolution at a time with the built-in Stepper library.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300979D'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='13' font-weight='bold' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menubtn" id="menuBtn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>Elegoo UNO R3 Starter Kit — Linux Edition</a>
+  <form class="topsearch" action="../search.html" role="search">
+    <input type="search" name="q" placeholder="Search lessons…" aria-label="Search lessons">
+  </form>
+</header>
+<div id="overlay"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Lessons">
+<ol class="navlist">
+<li><a class="home" href="../index.html">Contents &amp; what changed</a></li>
+<li class="group">Lessons</li>
+<li><a class="nav" href="../lessons/00-install-arduino-ide-on-linux.html">Lesson 0: Installing the Arduino IDE on Linux</a></li>
+<li><a class="nav" href="../lessons/01-libraries-and-serial-monitor.html">Lesson 1: Adding Libraries and the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/02-blink.html">Lesson 2: Blink — your first sketch</a></li>
+<li><a class="nav" href="../lessons/03-led-and-resistors.html">Lesson 3: LED and resistors on a breadboard</a></li>
+<li><a class="nav" href="../lessons/04-rgb-led.html">Lesson 4: RGB LED with PWM color fades</a></li>
+<li><a class="nav" href="../lessons/05-digital-inputs-push-buttons.html">Lesson 5: Digital inputs: two push buttons</a></li>
+<li><a class="nav" href="../lessons/06-active-buzzer.html">Lesson 6: Active buzzer</a></li>
+<li><a class="nav" href="../lessons/07-passive-buzzer.html">Lesson 7: Passive buzzer — play a musical scale</a></li>
+<li><a class="nav" href="../lessons/08-tilt-ball-switch.html">Lesson 8: Tilt ball switch</a></li>
+<li><a class="nav" href="../lessons/09-servo.html">Lesson 9: Servo (SG90)</a></li>
+<li><a class="nav" href="../lessons/10-ultrasonic-sensor.html">Lesson 10: Ultrasonic distance sensor (HC-SR04)</a></li>
+<li><a class="nav" href="../lessons/11-membrane-keypad.html">Lesson 11: Membrane 4×4 keypad</a></li>
+<li><a class="nav" href="../lessons/12-dht11-temperature-humidity.html">Lesson 12: DHT11 temperature &amp; humidity sensor</a></li>
+<li><a class="nav" href="../lessons/13-analog-joystick.html">Lesson 13: Analog joystick module</a></li>
+<li><a class="nav" href="../lessons/14-ir-receiver.html">Lesson 14: IR receiver module &amp; remote</a></li>
+<li><a class="nav" href="../lessons/15-max7219-dot-matrix.html">Lesson 15: MAX7219 8×8 LED dot matrix</a></li>
+<li><a class="nav" href="../lessons/16-gy521-imu.html">Lesson 16: GY-521 IMU module (MPU-6050)</a></li>
+<li><a class="nav" href="../lessons/17-pir-motion-sensor.html">Lesson 17: HC-SR501 PIR motion sensor</a></li>
+<li><a class="nav" href="../lessons/18-water-level-sensor.html">Lesson 18: Water level detection sensor</a></li>
+<li><a class="nav" href="../lessons/19-real-time-clock.html">Lesson 19: Real time clock module (DS1307 / DS3231)</a></li>
+<li><a class="nav" href="../lessons/20-sound-sensor.html">Lesson 20: Sound sensor module</a></li>
+<li><a class="nav" href="../lessons/21-rc522-rfid.html">Lesson 21: RC522 RFID module</a></li>
+<li><a class="nav" href="../lessons/22-lcd1602-display.html">Lesson 22: LCD1602 character display</a></li>
+<li><a class="nav" href="../lessons/23-thermometer.html">Lesson 23: Thermometer: thermistor + LCD</a></li>
+<li><a class="nav" href="../lessons/24-shift-register-eight-leds.html">Lesson 24: Eight LEDs with a 74HC595 shift register</a></li>
+<li><a class="nav" href="../lessons/25-serial-monitor-led-control.html">Lesson 25: Controlling the LEDs from the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/26-photocell.html">Lesson 26: Photocell (LDR): light meter</a></li>
+<li><a class="nav" href="../lessons/27-shift-register-seven-segment.html">Lesson 27: 74HC595 and a one-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/28-four-digit-seven-segment.html">Lesson 28: Four-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/29-dc-motor-l293d.html">Lesson 29: DC motor with the L293D driver</a></li>
+<li><a class="nav" href="../lessons/30-relay.html">Lesson 30: Relay: switching with an electrically-operated switch</a></li>
+<li><a class="nav active" href="../lessons/31-stepper-motor.html">Lesson 31: Stepper motor (28BYJ-48 + ULN2003)</a></li>
+<li><a class="nav" href="../lessons/32-stepper-with-ir-remote.html">Lesson 32: Stepper motor controlled by the IR remote</a></li>
+<li><a class="nav" href="../lessons/33-stepper-with-rotary-encoder.html">Lesson 33: Stepper motor controlled by a rotary encoder</a></li>
+</ol>
+<p class="sidefoot">Rewritten for Linux · Arduino IDE 2.x</p>
+</nav>
+<main class="content">
+<article>
+<h1 id="lesson-31-stepper-motor-28byj-48-uln2003">Lesson 31: Stepper motor (28BYJ-48 + ULN2003)</h1>
+<p class="crumbs"><a href="30-relay.html">← Lesson 30: Relay: switching with an electrically-operated switch</a> · <a href="32-stepper-with-ir-remote.html">Lesson 32: Stepper motor controlled by the IR remote →</a> · <a href="../index.html">All lessons</a></p>
+<blockquote>
+<p>Rotate the 28BYJ-48 exactly one revolution at a time with the built-in Stepper library.</p>
+</blockquote>
+<p><strong>References &amp; links:</strong> <a href="https://docs.arduino.cc/libraries/stepper/">Stepper library reference</a> · <a href="https://lastminuteengineers.com/28byj48-stepper-motor-arduino-tutorial/">28BYJ-48 deep dive (last minute engineers)</a></p>
+<h2 id="overview">Overview</h2>
+<p>A stepper motor turns in discrete steps, so position is known without any feedback sensor: count the pulses. This makes steppers ideal for printers, camera sliders and robotics. The kit's 28BYJ-48 comes with its own ULN2003 driver board, which makes wiring trivial.</p>
+<h2 id="components">Components</h2>
+<ul>
+<li>(1) × Elegoo UNO R3</li>
+<li>(1) × 830 tie-point breadboard</li>
+<li>(1) × ULN2003 stepper driver module</li>
+<li>(1) × 28BYJ-48 stepper motor</li>
+<li>(1) × breadboard power supply module</li>
+<li>(1) × 9 V 1 A adapter</li>
+<li>(6) × female-male + (1) × male-male jumper wires</li>
+</ul>
+<p><img alt="The 28BYJ-48: geared unipolar stepper, 5 wires to the ULN2003 board." src="../images/lesson-31/stepper.jpg" />
+<em>The 28BYJ-48: geared unipolar stepper, 5 wires to the ULN2003 board.</em></p>
+<p><img alt="ULN2003 driver board: IN1-IN4 inputs, A/B/C/D phase LEDs, power pins." src="../images/lesson-31/uln2003.jpg" />
+<em>ULN2003 driver board: IN1-IN4 inputs, A/B/C/D phase LEDs, power pins.</em></p>
+<h2 id="the-28byj-48">The 28BYJ-48</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rated voltage</td>
+<td>5 V DC</td>
+</tr>
+<tr>
+<td>Phases</td>
+<td>4 (unipolar, common center tap)</td>
+</tr>
+<tr>
+<td>Gear reduction</td>
+<td>≈1/64 (63.683:1 exactly)</td>
+</tr>
+<tr>
+<td>Stride angle</td>
+<td>5.625° / 64 → 0.088° per output half-step</td>
+</tr>
+<tr>
+<td>Steps per output revolution</td>
+<td>≈2048 full-step (2038 with the exact gear ratio)</td>
+</tr>
+<tr>
+<td>Max reliable speed</td>
+<td>≈15 RPM with the Stepper library</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ULN2003 contains seven Darlington transistor drivers (~500 mA per channel) with built-in clamp diodes — perfect for sinking the motor's four coils. The A/B/C/D LEDs show which phase is energized.</p>
+<p><img alt="Coil energizing order: the four-step sequence." src="../images/lesson-31/seq1.jpg" />
+<em>Coil energizing order: the four-step sequence.</em></p>
+<h2 id="circuit">Circuit</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Connection</th>
+<th>From</th>
+<th>To</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IN1, IN2, IN3, IN4</td>
+<td>UNO D8, D9, D10, D11</td>
+<td>phase inputs</td>
+<td></td>
+</tr>
+<tr>
+<td>Motor plug</td>
+<td>ULN2003 white socket</td>
+<td>polarized, one way only</td>
+<td></td>
+</tr>
+<tr>
+<td>ULN2003 power − / +</td>
+<td>power-module GND / 5 V rail</td>
+<td>motor power from the supply module, not the UNO</td>
+<td></td>
+</tr>
+<tr>
+<td>UNO GND</td>
+<td>power-module GND rail</td>
+<td>shared ground reference</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Schematic — D8-D11 to IN1-IN4." src="../images/lesson-31/schematic.jpg" />
+<em>Schematic — D8-D11 to IN1-IN4.</em></p>
+<p><img alt="Breadboard wiring." src="../images/lesson-31/wiring-diagram.jpg" />
+<em>Breadboard wiring.</em></p>
+<h2 id="sketch">Sketch</h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// Elegoo Lesson 31 - Stepper: one revolution each way</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;Stepper.h&gt;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">stepsPerRevolution</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2048</span><span class="p">;</span><span class="w">  </span><span class="c1">// 32 rotor steps x 64:1 gear</span>
+
+<span class="c1">// coil order for the ULN2003: IN1, IN3, IN2, IN4 -&gt; pins 8, 10, 9, 11</span>
+<span class="n">Stepper</span><span class="w"> </span><span class="nf">myStepper</span><span class="p">(</span><span class="n">stepsPerRevolution</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">11</span><span class="p">);</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">myStepper</span><span class="p">.</span><span class="n">setSpeed</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span><span class="w">   </span><span class="c1">// RPM - 28BYJ-48 tops out around 15 RPM here</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">9600</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;clockwise&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="n">myStepper</span><span class="p">.</span><span class="n">step</span><span class="p">(</span><span class="n">stepsPerRevolution</span><span class="p">);</span><span class="w">    </span><span class="c1">// +2048 = one full turn CW</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="s">&quot;counterclockwise&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="n">myStepper</span><span class="p">.</span><span class="n">step</span><span class="p">(</span><span class="o">-</span><span class="n">stepsPerRevolution</span><span class="p">);</span><span class="w">   </span><span class="c1">// one full turn CCW</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Upload and watch the shaft make exactly one revolution each way — the phase LEDs blink through the sequence. Two details matter: the constructor takes the coil order <strong>8, 10, 9, 11</strong> (IN1, IN3, IN2, IN4) because the Stepper library expects the two coils interleaved; and 2048 is the steps-per-output-revolution figure for this geared motor (2040–2048; the exact ratio 63.683:1 gives 2038 — you will see a tiny drift over many revolutions, which is normal).</p>
+<h2 id="what-was-corrected-vs-the-original-pdf">What was corrected vs the original PDF</h2>
+<ul>
+<li>The kit's sketch used <code>stepsPerRevolution = 1500</code> — an arbitrary number that under-rotates by ~27%. Corrected to the real 2048 (2038 exact-ratio) and explained where it comes from.</li>
+<li>Explained the 8, 10, 9, 11 constructor order instead of leaving it unexplained.</li>
+<li>Added the realistic speed ceiling (~15 RPM) — the kit's setSpeed(20) can make the motor miss steps.</li>
+<li>Clarified the gear ratio: 1/64 is approximate; the true value is 63.683:1.</li>
+</ul>
+</article>
+<nav class="pager"><a class="pg prev" href="30-relay.html"><span class="pg-a">←</span><span>Lesson 30: Relay: switching with an electrically-operated switch</span></a><a class="pg next" href="32-stepper-with-ir-remote.html"><span class="pg-a">→</span><span>Lesson 32: Stepper motor controlled by the IR remote</span></a></nav>
+<footer class="foot">
+<p>Rebuilt from the Elegoo UNO R3 tutorial for Linux · Not affiliated with Elegoo or Arduino.</p>
+</footer>
+</main>
+</div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

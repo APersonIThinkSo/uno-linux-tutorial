@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 23: Thermometer: thermistor + LCD · Elegoo UNO R3 Starter Kit — Linux Edition</title>
+<meta name="description" content="Combine Lesson 22&#x27;s LCD with an NTC thermistor divider and show real temperature in °C.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300979D'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='13' font-weight='bold' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menubtn" id="menuBtn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>Elegoo UNO R3 Starter Kit — Linux Edition</a>
+  <form class="topsearch" action="../search.html" role="search">
+    <input type="search" name="q" placeholder="Search lessons…" aria-label="Search lessons">
+  </form>
+</header>
+<div id="overlay"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Lessons">
+<ol class="navlist">
+<li><a class="home" href="../index.html">Contents &amp; what changed</a></li>
+<li class="group">Lessons</li>
+<li><a class="nav" href="../lessons/00-install-arduino-ide-on-linux.html">Lesson 0: Installing the Arduino IDE on Linux</a></li>
+<li><a class="nav" href="../lessons/01-libraries-and-serial-monitor.html">Lesson 1: Adding Libraries and the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/02-blink.html">Lesson 2: Blink — your first sketch</a></li>
+<li><a class="nav" href="../lessons/03-led-and-resistors.html">Lesson 3: LED and resistors on a breadboard</a></li>
+<li><a class="nav" href="../lessons/04-rgb-led.html">Lesson 4: RGB LED with PWM color fades</a></li>
+<li><a class="nav" href="../lessons/05-digital-inputs-push-buttons.html">Lesson 5: Digital inputs: two push buttons</a></li>
+<li><a class="nav" href="../lessons/06-active-buzzer.html">Lesson 6: Active buzzer</a></li>
+<li><a class="nav" href="../lessons/07-passive-buzzer.html">Lesson 7: Passive buzzer — play a musical scale</a></li>
+<li><a class="nav" href="../lessons/08-tilt-ball-switch.html">Lesson 8: Tilt ball switch</a></li>
+<li><a class="nav" href="../lessons/09-servo.html">Lesson 9: Servo (SG90)</a></li>
+<li><a class="nav" href="../lessons/10-ultrasonic-sensor.html">Lesson 10: Ultrasonic distance sensor (HC-SR04)</a></li>
+<li><a class="nav" href="../lessons/11-membrane-keypad.html">Lesson 11: Membrane 4×4 keypad</a></li>
+<li><a class="nav" href="../lessons/12-dht11-temperature-humidity.html">Lesson 12: DHT11 temperature &amp; humidity sensor</a></li>
+<li><a class="nav" href="../lessons/13-analog-joystick.html">Lesson 13: Analog joystick module</a></li>
+<li><a class="nav" href="../lessons/14-ir-receiver.html">Lesson 14: IR receiver module &amp; remote</a></li>
+<li><a class="nav" href="../lessons/15-max7219-dot-matrix.html">Lesson 15: MAX7219 8×8 LED dot matrix</a></li>
+<li><a class="nav" href="../lessons/16-gy521-imu.html">Lesson 16: GY-521 IMU module (MPU-6050)</a></li>
+<li><a class="nav" href="../lessons/17-pir-motion-sensor.html">Lesson 17: HC-SR501 PIR motion sensor</a></li>
+<li><a class="nav" href="../lessons/18-water-level-sensor.html">Lesson 18: Water level detection sensor</a></li>
+<li><a class="nav" href="../lessons/19-real-time-clock.html">Lesson 19: Real time clock module (DS1307 / DS3231)</a></li>
+<li><a class="nav" href="../lessons/20-sound-sensor.html">Lesson 20: Sound sensor module</a></li>
+<li><a class="nav" href="../lessons/21-rc522-rfid.html">Lesson 21: RC522 RFID module</a></li>
+<li><a class="nav" href="../lessons/22-lcd1602-display.html">Lesson 22: LCD1602 character display</a></li>
+<li><a class="nav active" href="../lessons/23-thermometer.html">Lesson 23: Thermometer: thermistor + LCD</a></li>
+<li><a class="nav" href="../lessons/24-shift-register-eight-leds.html">Lesson 24: Eight LEDs with a 74HC595 shift register</a></li>
+<li><a class="nav" href="../lessons/25-serial-monitor-led-control.html">Lesson 25: Controlling the LEDs from the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/26-photocell.html">Lesson 26: Photocell (LDR): light meter</a></li>
+<li><a class="nav" href="../lessons/27-shift-register-seven-segment.html">Lesson 27: 74HC595 and a one-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/28-four-digit-seven-segment.html">Lesson 28: Four-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/29-dc-motor-l293d.html">Lesson 29: DC motor with the L293D driver</a></li>
+<li><a class="nav" href="../lessons/30-relay.html">Lesson 30: Relay: switching with an electrically-operated switch</a></li>
+<li><a class="nav" href="../lessons/31-stepper-motor.html">Lesson 31: Stepper motor (28BYJ-48 + ULN2003)</a></li>
+<li><a class="nav" href="../lessons/32-stepper-with-ir-remote.html">Lesson 32: Stepper motor controlled by the IR remote</a></li>
+<li><a class="nav" href="../lessons/33-stepper-with-rotary-encoder.html">Lesson 33: Stepper motor controlled by a rotary encoder</a></li>
+</ol>
+<p class="sidefoot">Rewritten for Linux · Arduino IDE 2.x</p>
+</nav>
+<main class="content">
+<article>
+<h1 id="lesson-23-thermometer-thermistor-lcd">Lesson 23: Thermometer: thermistor + LCD</h1>
+<p class="crumbs"><a href="22-lcd1602-display.html">← Lesson 22: LCD1602 character display</a> · <a href="24-shift-register-eight-leds.html">Lesson 24: Eight LEDs with a 74HC595 shift register →</a> · <a href="../index.html">All lessons</a></p>
+<blockquote>
+<p>Combine Lesson 22's LCD with an NTC thermistor divider and show real temperature in °C.</p>
+</blockquote>
+<p><strong>References &amp; links:</strong> <a href="https://learn.adafruit.com/thermistor/using-a-thermistor">Thermistor math explained (Adafruit)</a> · <a href="https://docs.arduino.cc/language-reference/en/functions/math/log/">log() reference</a></p>
+<h2 id="overview">Overview</h2>
+<p>This lesson adds a temperature channel to the LCD from Lesson 22. The sensor is an NTC thermistor: its resistance drops as it gets warmer. A voltage divider converts that resistance into a voltage the ADC can read, and a three-term approximation (Steinhart–Hart style) converts the reading into degrees.</p>
+<h2 id="components">Components</h2>
+<ul>
+<li>(1) × Elegoo UNO R3</li>
+<li>(1) × LCD1602 module + 10 kΩ potentiometer (keep from Lesson 22)</li>
+<li>(1) × thermistor</li>
+<li>(1) × 10 kΩ resistor</li>
+<li>(1) × 830 tie-point breadboard</li>
+<li>(18) × male-male jumper wires</li>
+</ul>
+<h2 id="the-thermistor">The thermistor</h2>
+<p>All resistors drift slightly with temperature, but thermistors are engineered to change a lot — hundreds of ohms per degree. <strong>NTC</strong> (negative temperature coefficient) types are used for measurement; <strong>PTC</strong> types increase resistance with heat and serve as resettable fuses. The kit's NTC thermistor is 10 kΩ at 25 °C.</p>
+<h2 id="circuit">Circuit</h2>
+<p>Start from Lesson 22's LCD wiring, then add the divider:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Connection</th>
+<th>From</th>
+<th>To</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Divider top</td>
+<td>5V</td>
+<td>thermistor lead 1</td>
+<td>thermistor to the hot side</td>
+</tr>
+<tr>
+<td>Divider tap</td>
+<td>thermistor lead 2 + 10 kΩ resistor</td>
+<td>A0</td>
+<td>junction goes to analog pin</td>
+</tr>
+<tr>
+<td>Divider bottom</td>
+<td>10 kΩ resistor other lead</td>
+<td>GND</td>
+<td>fixed leg to ground</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Schematic — LCD plus thermistor divider on A0." src="../images/lesson-23/schematic.jpg" />
+<em>Schematic — LCD plus thermistor divider on A0.</em></p>
+<p><img alt="Breadboard wiring — only a few jumpers move versus Lesson 22." src="../images/lesson-23/wiring-diagram.jpg" />
+<em>Breadboard wiring — only a few jumpers move versus Lesson 22.</em></p>
+<h2 id="sketch">Sketch</h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// Elegoo Lesson 23 - Thermometer (LCD + thermistor)</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;LiquidCrystal.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">tempPin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="c1">// A0, the divider tap</span>
+<span class="c1">//        BS  E  D4 D5 D6 D7</span>
+<span class="n">LiquidCrystal</span><span class="w"> </span><span class="nf">lcd</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">);</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">lcd</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">tempReading</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">analogRead</span><span class="p">(</span><span class="n">tempPin</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// resistance -&gt; temperature (Steinhart-Hart approximation)</span>
+<span class="w">  </span><span class="kt">double</span><span class="w"> </span><span class="n">tempK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">log</span><span class="p">(</span><span class="mf">10000.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">((</span><span class="mf">1024.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">tempReading</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)));</span>
+<span class="w">  </span><span class="n">tempK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">0.001129148</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mf">0.000234125</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mf">0.0000000876741</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">tempK</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">tempK</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">tempK</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">tempC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tempK</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">273.15</span><span class="p">;</span><span class="w">            </span><span class="c1">// Kelvin -&gt; Celsius</span>
+
+<span class="w">  </span><span class="c1">// overwrite a fixed-width line so old digits never linger</span>
+<span class="w">  </span><span class="n">lcd</span><span class="p">.</span><span class="n">setCursor</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">  </span><span class="n">lcd</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="s">&quot;Temp        C     &quot;</span><span class="p">);</span><span class="w">   </span><span class="c1">// 16 columns of &#39;template&#39;</span>
+<span class="w">  </span><span class="n">lcd</span><span class="p">.</span><span class="n">setCursor</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">  </span><span class="n">lcd</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">tempC</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">               </span><span class="c1">// show temperature with 1 decimal</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Upload and the display shows the room temperature; warm the thermistor between your fingers and watch it climb. The <code>log()</code> math needs the thermistor between 5 V and A0 with the 10 kΩ resistor from A0 to GND — the divider orientation matters, and this sketch matches the schematic above.</p>
+<h2 id="what-was-corrected-vs-the-original-pdf">What was corrected vs the original PDF</h2>
+<ul>
+<li>Fixed a display bug the kit's code inherited from an old Adafruit example: the label said 'Temp C' while the code printed tempF (Fahrenheit). Now the Celsius value is printed under the Celsius label.</li>
+<li>Stated the divider orientation explicitly — the formula assumes thermistor-to-5V and 10 kΩ-to-GND.</li>
+<li>Explained the fixed-width template trick for overwriting changing values on an LCD.</li>
+</ul>
+</article>
+<nav class="pager"><a class="pg prev" href="22-lcd1602-display.html"><span class="pg-a">←</span><span>Lesson 22: LCD1602 character display</span></a><a class="pg next" href="24-shift-register-eight-leds.html"><span class="pg-a">→</span><span>Lesson 24: Eight LEDs with a 74HC595 shift register</span></a></nav>
+<footer class="foot">
+<p>Rebuilt from the Elegoo UNO R3 tutorial for Linux · Not affiliated with Elegoo or Arduino.</p>
+</footer>
+</main>
+</div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

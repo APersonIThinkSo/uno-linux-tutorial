@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2: Blink — your first sketch · Elegoo UNO R3 Starter Kit — Linux Edition</title>
+<meta name="description" content="Upload the classic Blink sketch to the UNO R3&#x27;s built-in L LED and learn the upload workflow.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300979D'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='13' font-weight='bold' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menubtn" id="menuBtn" aria-label="Toggle navigation" aria-controls="sidebar">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>Elegoo UNO R3 Starter Kit — Linux Edition</a>
+  <form class="topsearch" action="../search.html" role="search">
+    <input type="search" name="q" placeholder="Search lessons…" aria-label="Search lessons">
+  </form>
+</header>
+<div id="overlay"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Lessons">
+<ol class="navlist">
+<li><a class="home" href="../index.html">Contents &amp; what changed</a></li>
+<li class="group">Lessons</li>
+<li><a class="nav" href="../lessons/00-install-arduino-ide-on-linux.html">Lesson 0: Installing the Arduino IDE on Linux</a></li>
+<li><a class="nav" href="../lessons/01-libraries-and-serial-monitor.html">Lesson 1: Adding Libraries and the Serial Monitor</a></li>
+<li><a class="nav active" href="../lessons/02-blink.html">Lesson 2: Blink — your first sketch</a></li>
+<li><a class="nav" href="../lessons/03-led-and-resistors.html">Lesson 3: LED and resistors on a breadboard</a></li>
+<li><a class="nav" href="../lessons/04-rgb-led.html">Lesson 4: RGB LED with PWM color fades</a></li>
+<li><a class="nav" href="../lessons/05-digital-inputs-push-buttons.html">Lesson 5: Digital inputs: two push buttons</a></li>
+<li><a class="nav" href="../lessons/06-active-buzzer.html">Lesson 6: Active buzzer</a></li>
+<li><a class="nav" href="../lessons/07-passive-buzzer.html">Lesson 7: Passive buzzer — play a musical scale</a></li>
+<li><a class="nav" href="../lessons/08-tilt-ball-switch.html">Lesson 8: Tilt ball switch</a></li>
+<li><a class="nav" href="../lessons/09-servo.html">Lesson 9: Servo (SG90)</a></li>
+<li><a class="nav" href="../lessons/10-ultrasonic-sensor.html">Lesson 10: Ultrasonic distance sensor (HC-SR04)</a></li>
+<li><a class="nav" href="../lessons/11-membrane-keypad.html">Lesson 11: Membrane 4×4 keypad</a></li>
+<li><a class="nav" href="../lessons/12-dht11-temperature-humidity.html">Lesson 12: DHT11 temperature &amp; humidity sensor</a></li>
+<li><a class="nav" href="../lessons/13-analog-joystick.html">Lesson 13: Analog joystick module</a></li>
+<li><a class="nav" href="../lessons/14-ir-receiver.html">Lesson 14: IR receiver module &amp; remote</a></li>
+<li><a class="nav" href="../lessons/15-max7219-dot-matrix.html">Lesson 15: MAX7219 8×8 LED dot matrix</a></li>
+<li><a class="nav" href="../lessons/16-gy521-imu.html">Lesson 16: GY-521 IMU module (MPU-6050)</a></li>
+<li><a class="nav" href="../lessons/17-pir-motion-sensor.html">Lesson 17: HC-SR501 PIR motion sensor</a></li>
+<li><a class="nav" href="../lessons/18-water-level-sensor.html">Lesson 18: Water level detection sensor</a></li>
+<li><a class="nav" href="../lessons/19-real-time-clock.html">Lesson 19: Real time clock module (DS1307 / DS3231)</a></li>
+<li><a class="nav" href="../lessons/20-sound-sensor.html">Lesson 20: Sound sensor module</a></li>
+<li><a class="nav" href="../lessons/21-rc522-rfid.html">Lesson 21: RC522 RFID module</a></li>
+<li><a class="nav" href="../lessons/22-lcd1602-display.html">Lesson 22: LCD1602 character display</a></li>
+<li><a class="nav" href="../lessons/23-thermometer.html">Lesson 23: Thermometer: thermistor + LCD</a></li>
+<li><a class="nav" href="../lessons/24-shift-register-eight-leds.html">Lesson 24: Eight LEDs with a 74HC595 shift register</a></li>
+<li><a class="nav" href="../lessons/25-serial-monitor-led-control.html">Lesson 25: Controlling the LEDs from the Serial Monitor</a></li>
+<li><a class="nav" href="../lessons/26-photocell.html">Lesson 26: Photocell (LDR): light meter</a></li>
+<li><a class="nav" href="../lessons/27-shift-register-seven-segment.html">Lesson 27: 74HC595 and a one-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/28-four-digit-seven-segment.html">Lesson 28: Four-digit 7-segment display</a></li>
+<li><a class="nav" href="../lessons/29-dc-motor-l293d.html">Lesson 29: DC motor with the L293D driver</a></li>
+<li><a class="nav" href="../lessons/30-relay.html">Lesson 30: Relay: switching with an electrically-operated switch</a></li>
+<li><a class="nav" href="../lessons/31-stepper-motor.html">Lesson 31: Stepper motor (28BYJ-48 + ULN2003)</a></li>
+<li><a class="nav" href="../lessons/32-stepper-with-ir-remote.html">Lesson 32: Stepper motor controlled by the IR remote</a></li>
+<li><a class="nav" href="../lessons/33-stepper-with-rotary-encoder.html">Lesson 33: Stepper motor controlled by a rotary encoder</a></li>
+</ol>
+<p class="sidefoot">Rewritten for Linux · Arduino IDE 2.x</p>
+</nav>
+<main class="content">
+<article>
+<h1 id="lesson-2-blink-your-first-sketch">Lesson 2: Blink — your first sketch</h1>
+<p class="crumbs"><a href="01-libraries-and-serial-monitor.html">← Lesson 1: Adding Libraries and the Serial Monitor</a> · <a href="03-led-and-resistors.html">Lesson 3: LED and resistors on a breadboard →</a> · <a href="../index.html">All lessons</a></p>
+<blockquote>
+<p>Upload the classic Blink sketch to the UNO R3's built-in L LED and learn the upload workflow.</p>
+</blockquote>
+<p><strong>References &amp; links:</strong> <a href="https://docs.arduino.cc/built-in-examples/basics/Blink/">Blink example (Arduino docs)</a> · <a href="https://docs.arduino.cc/language-reference/en/functions/digital-io/pinMode/">pinMode() reference</a> · <a href="https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalWrite/">digitalWrite() reference</a></p>
+<h2 id="overview">Overview</h2>
+<p>In this lesson you program the UNO R3 to blink its built-in LED, and learn the edit → verify → upload cycle that every other lesson uses. The LED is on the board itself, so no wiring is needed.</p>
+<h2 id="the-l-led">The L LED</h2>
+<p>The UNO R3 has rows of connectors along both edges for wires and plug-in shields, and one LED you control from your sketches. It is labeled <strong>L</strong> on the silkscreen and is wired to pin 13 — in code, the constant <code>LED_BUILTIN</code>. Boards ship with a Blink sketch pre-installed, so the L LED probably already blinks when you plug the board in. You are going to reprogram it yourself and change the blink rate.</p>
+<p><img alt="The Elegoo UNO R3 — the L LED sits next to the pin-13 header, near the USB socket." src="../images/lesson-02/uno-board.jpg" />
+<em>The Elegoo UNO R3 — the L LED sits next to the pin-13 header, near the USB socket.</em></p>
+<h2 id="load-the-example-sketch">Load the example sketch</h2>
+<p>Choose <em>File → Examples → 01.Basics → Blink</em>. Example sketches are read-only, so save your own copy first: <em>File → Save As…</em> and name it <code>MyBlink</code>. You can reopen it later from <em>File → Sketchbook</em>.</p>
+<p>Connect the board by USB and confirm the board and port selectors in the toolbar (Lesson 0). Then click <strong>Upload</strong> (the right-arrow button). The status bar shows <em>Compiling sketch…</em> — this converts your source into machine code — then <em>Uploading</em>, during which the TX/RX LEDs on the board flicker, and finally <em>Done uploading</em> along with a line like <code>Sketch uses 928 bytes (2%) of program storage space</code>.</p>
+<blockquote>
+<p>If the upload fails with a port or <code>avrdude</code> error, go back to <a href="00-install-arduino-ide-on-linux.html">Lesson 0</a> — it is almost always the permission/brltty issue.</p>
+</blockquote>
+<h2 id="the-sketch">The sketch</h2>
+<p>A large part of the sketch is comments — text between <code>/* … */</code> (block comments) or after <code>//</code> (single-line comments). The Arduino ignores them; they are there for you.</p>
+<div class="highlight"><pre><span></span><code><span class="cm">/*</span>
+<span class="cm">  Blink</span>
+<span class="cm">  Turns the built-in LED on for one second, then off</span>
+<span class="cm">  for one second, repeatedly.</span>
+
+<span class="cm">  This example code is in the public domain.</span>
+<span class="cm">  https://www.arduino.cc/en/Tutorial/Blink</span>
+<span class="cm">*/</span>
+
+<span class="c1">// the setup function runs once when you press reset or power the board</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// initialize digital pin LED_BUILTIN as an output</span>
+<span class="w">  </span><span class="n">pinMode</span><span class="p">(</span><span class="n">LED_BUILTIN</span><span class="p">,</span><span class="w"> </span><span class="n">OUTPUT</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// the loop function runs over and over again forever</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">LED_BUILTIN</span><span class="p">,</span><span class="w"> </span><span class="n">HIGH</span><span class="p">);</span><span class="w"> </span><span class="c1">// turn the LED on (HIGH = 5 V)</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span><span class="w">                     </span><span class="c1">// wait for a second</span>
+<span class="w">  </span><span class="n">digitalWrite</span><span class="p">(</span><span class="n">LED_BUILTIN</span><span class="p">,</span><span class="w"> </span><span class="n">LOW</span><span class="p">);</span><span class="w">  </span><span class="c1">// turn the LED off</span>
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span><span class="w">                     </span><span class="c1">// wait for a second</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Every sketch must have a <code>setup()</code> function, which runs once after reset or power-up, and a <code>loop()</code> function, which runs over and over forever. Here <code>setup()</code> declares the LED pin an output, and <code>loop()</code> switches it on, waits 1000 ms, switches it off, waits another 1000 ms. <code>delay()</code> counts milliseconds, so changing both <code>1000</code> values to <code>250</code> makes the LED blink four times faster. Change the values, upload again, and watch the L LED.</p>
+<h2 id="what-was-corrected-vs-the-original-pdf">What was corrected vs the original PDF</h2>
+<ul>
+<li>All IDE screenshots/steps updated to IDE 2.x (toolbar selectors instead of the Tools menu dance, new status messages).</li>
+<li>The storage figure is now shown as the real message you get ('2% of program storage space') instead of the old '928 bytes of the 32,256 bytes available' wording.</li>
+<li>Explained LED_BUILTIN (pin 13) explicitly.</li>
+</ul>
+</article>
+<nav class="pager"><a class="pg prev" href="01-libraries-and-serial-monitor.html"><span class="pg-a">←</span><span>Lesson 1: Adding Libraries and the Serial Monitor</span></a><a class="pg next" href="03-led-and-resistors.html"><span class="pg-a">→</span><span>Lesson 3: LED and resistors on a breadboard</span></a></nav>
+<footer class="foot">
+<p>Rebuilt from the Elegoo UNO R3 tutorial for Linux · Not affiliated with Elegoo or Arduino.</p>
+</footer>
+</main>
+</div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
